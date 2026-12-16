@@ -107,7 +107,7 @@ function ProjectCard({ project, onOpen }) {
             <div><dt>장르</dt><dd>{genre}</dd></div>
             <div><dt>기간</dt><dd>{info.period}</dd></div>
             <div><dt>인원</dt><dd>{info.people}</dd></div>
-            <div><dt>환경</dt><dd>Unity, C#</dd></div>
+            <div><dt>환경</dt><dd>{isDragon ? 'Unity 6000.3.6f1, C#' : 'Unity, C#'}</dd></div>
             <div><dt>구현</dt><dd>{info.role}</dd></div>
           </dl>
           <div className="project-showcase-tags" aria-label="기술 스택">
@@ -115,7 +115,7 @@ function ProjectCard({ project, onOpen }) {
           </div>
           <div className="potion-editorial-actions">
             {video && <a className="potion-action-primary" href={video.url} target="_blank" rel="noreferrer">시연 영상 <span>›</span></a>}
-            <button type="button" className="potion-action-primary" onClick={() => onOpen(project)}>상세 문서 <span>›</span></button>
+            {isDragon ? <a className="potion-action-primary" href="./doc.html?p=dragon-slayer#1-개요">상세 문서 <span>›</span></a> : <button type="button" className="potion-action-primary" onClick={() => onOpen(project)}>상세 문서 <span>›</span></button>}
             <a href={project.github} target="_blank" rel="noreferrer">GitHub <span>›</span></a>
           </div>
         </div>
