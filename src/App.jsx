@@ -8,6 +8,8 @@ const projects = [
     detail: '원소 기반 포션 제작과 상태 이상 기반 채집 시스템을 구현한 액션 생존 게임입니다.',
     skills: ['Unity', 'C#', 'ScriptableObject'],
     theme: 'potion',
+    image: 'https://raw.githubusercontent.com/habinsong0311-web/Pomunculus/main/Assets/KMS/Sprites/Title/Title_Pomunculus_1920x1080.png',
+    imageNote: '프로젝트 저장소의 타이틀 이미지',
     github: 'https://github.com/habinsong0311-web/Pomunculus',
     highlights: ['원소 기반 포션 제작·조합 기록', '상태 이상 기반 채집·드롭', '인벤토리·포션 단축 슬롯'],
   },
@@ -28,6 +30,8 @@ const projects = [
     detail: '상황에 따라 행동을 선택하는 적 AI와 덱 편집 기능을 구현한 턴제 카드 게임입니다.',
     skills: ['Unity', 'C#', 'ScriptableObject'],
     theme: 'card',
+    image: 'https://raw.githubusercontent.com/habinsong0311-web/CardGame/main/Assets/AiImage/Battle.png',
+    imageNote: '프로젝트 저장소의 전투 이미지 에셋',
     github: 'https://github.com/habinsong0311-web/CardGame',
     highlights: ['전장 상태 기반 적 AI', 'Dictionary 캐싱을 통한 불필요한 계산 감소', '덱 편집 및 카드 데이터 관리'],
   },
@@ -44,7 +48,8 @@ const nav = [
 function ProjectCard({ project, onOpen }) {
   return (
     <article className="project-card">
-      <button className={`project-visual ${project.theme}`} onClick={() => onOpen(project)} aria-label={`${project.title} 상세 보기`}>
+      <button className={`project-visual ${project.theme} ${project.image ? 'has-image' : ''}`} onClick={() => onOpen(project)} aria-label={`${project.title} 상세 보기`}>
+        {project.image && <img className="project-cover" src={project.image} loading="lazy" alt={`${project.title} 프로젝트 이미지`} />}
         <span className="visual-label">{project.number} / SELECTED WORK</span>
         <span className="visual-title">{project.title}</span>
         <span className="visual-arrow" aria-hidden="true">↗</span>
@@ -137,6 +142,7 @@ function App() {
             <p className="eyebrow">{selected.type}</p>
             <h2>{selected.title}</h2>
             <p>{selected.detail}</p>
+            {selected.image && <div className="dialog-image"><img src={selected.image} alt={`${selected.title} 프로젝트 이미지`} /><small>{selected.imageNote}</small></div>}
             <h3>주요 구현 기능</h3>
             <ul>{selected.highlights.map(item => <li key={item}>{item}</li>)}</ul>
             <div className="tags">{selected.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
