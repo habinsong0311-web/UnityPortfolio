@@ -152,13 +152,48 @@ function App() {
           </div>
         </section>
 
-        <section className="section wrap" id="skills">
-          <div className="section-title-row"><div><p className="eyebrow">02 / TECH STACK</p><h2>Skills & Tools</h2></div><p>프로젝트에서 사용한 주요 기술과 협업 도구입니다.</p></div>
-          <div className="skill-grid">
-            <div className="skill-box"><span className="eyebrow">LANGUAGE</span><strong>C#</strong></div>
-            <div className="skill-box"><span className="eyebrow">ENGINE</span><strong>Unity</strong></div>
-            <div className="skill-box"><span className="eyebrow">VERSION CONTROL</span><strong>Git · GitHub</strong></div>
-            <div className="skill-box"><span className="eyebrow">COLLABORATION</span><strong>Jira · Notion</strong></div>
+        <section className="section wrap skill-section" id="skills">
+          <div className="section-title-row skills-heading">
+            <div>
+              <p className="eyebrow">02 / TECH STACK</p>
+              <h2>Skills <span className="skills-amp">&</span> Tools<span className="skills-period">.</span></h2>
+              <p className="skills-intro">Unity 게임 제작에 사용하는 기술과 협업 도구를 분야별로 정리했습니다.</p>
+            </div>
+            <span className="skills-count">FOUR CATEGORIES&nbsp; / &nbsp;01 — 04</span>
+          </div>
+          <div className="skill-grid skill-grid-redesign">
+            <article className="skill-box skill-card skill-language">
+              <div className="skill-card-top"><span className="skill-index">01 / LANGUAGE</span><span className="skill-symbol" aria-hidden="true">C#</span></div>
+              <div className="skill-card-content">
+                <h3>C#</h3>
+                <p>게임 로직과 시스템 구현</p>
+              </div>
+              <div className="skill-card-bottom"><span className="skill-chip">Programming</span><span aria-hidden="true" className="skill-card-arrow">↗</span></div>
+            </article>
+            <article className="skill-box skill-card skill-engine">
+              <div className="skill-card-top"><span className="skill-index">02 / ENGINE</span><span className="skill-symbol skill-symbol-unity" aria-hidden="true">◈</span></div>
+              <div className="skill-card-content">
+                <h3>Unity</h3>
+                <p>2D · 3D 게임 클라이언트 제작</p>
+              </div>
+              <div className="skill-card-bottom"><span className="skill-chip">Game Engine</span><span aria-hidden="true" className="skill-card-arrow">↗</span></div>
+            </article>
+            <article className="skill-box skill-card skill-version">
+              <div className="skill-card-top"><span className="skill-index">03 / VERSION CONTROL</span><span className="skill-symbol skill-symbol-branch" aria-hidden="true">⑂</span></div>
+              <div className="skill-card-content">
+                <h3>Git <span className="skill-plus">/</span> GitHub</h3>
+                <p>버전 관리와 코드 협업</p>
+              </div>
+              <div className="skill-card-bottom"><span className="skill-chip">Version Control</span><span aria-hidden="true" className="skill-card-arrow">↗</span></div>
+            </article>
+            <article className="skill-box skill-card skill-team">
+              <div className="skill-card-top"><span className="skill-index">04 / COLLABORATION</span><span className="skill-symbol skill-symbol-team" aria-hidden="true">◎</span></div>
+              <div className="skill-card-content">
+                <h3>Jira <span className="skill-plus">/</span> Notion</h3>
+                <p>일정 관리와 프로젝트 문서화</p>
+              </div>
+              <div className="skill-card-bottom"><span className="skill-chip">Collaboration</span><span aria-hidden="true" className="skill-card-arrow">↗</span></div>
+            </article>
           </div>
         </section>
 
