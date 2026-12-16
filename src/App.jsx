@@ -53,6 +53,41 @@ const nav = [
 
 function ProjectCard({ project, onOpen }) {
   const info = projectDetails[project.title];
+  if (project.theme === 'potion') {
+    return (
+      <article className="potion-editorial" id="p-pomunculus">
+        <div className="potion-editorial-main">
+          <div className="potion-editorial-copy">
+            <h3>Pomunculus</h3>
+            <p className="potion-editorial-intro">{info.overview}</p>
+            <dl className="potion-editorial-facts">
+              <div><dt>장르</dt><dd>3D 미드코어 액션 생존</dd></div>
+              <div><dt>기간</dt><dd>{info.period}</dd></div>
+              <div><dt>인원</dt><dd>{info.people}</dd></div>
+              <div><dt>환경</dt><dd>Unity 6000.3.6f1, C#</dd></div>
+              <div><dt>구현</dt><dd>{info.role}</dd></div>
+            </dl>
+            <div className="project-showcase-tags" aria-label="기술 스택">
+              {['ScriptableObject', '원소 기반 제작', 'Dictionary', '조합 기록', '인벤토리 UI'].map(skill => <span key={skill}>{skill}</span>)}
+            </div>
+            <div className="potion-editorial-actions">
+              <a className="potion-action-primary" href="https://www.youtube.com/watch?v=rT9nOordQcU" target="_blank" rel="noreferrer">시연 영상 <span>›</span></a>
+              <button type="button" className="potion-action-primary" onClick={() => onOpen(project)}>상세 문서 <span>›</span></button>
+              <a href="https://devel-rocket.itch.io/pomunculus" target="_blank" rel="noreferrer">게임 다운로드 <span>›</span></a>
+              <a href="https://github.com/ShimJitae/Pomunculus" target="_blank" rel="noreferrer">GitHub <span>›</span></a>
+            </div>
+          </div>
+          <button type="button" className="potion-editorial-cover" onClick={() => onOpen(project)} aria-label="Pomunculus 상세 보기">
+            <img src={project.image} alt="Pomunculus 타이틀 이미지" loading="lazy" />
+          </button>
+        </div>
+        <div className="potion-editorial-focus">
+          <h4>개발 초점</h4>
+          <p>재료별 조합을 직접 등록하는 대신 네 가지 원소 수치를 합산해 포션 제작 결과를 판정하도록 구현했습니다. 같은 재료를 다른 순서로 투입해도 조합이 중복 기록되지 않도록 재료 ID를 정렬하고, 성공한 조합을 다시 사용할 수 있는 구조를 설계했습니다.</p>
+        </div>
+      </article>
+    );
+  }
   return (
     <article className={`project-showcase project-showcase-${project.theme}`}>
       <button
@@ -83,7 +118,6 @@ function ProjectCard({ project, onOpen }) {
       <div className="project-showcase-content">
         <div className="project-showcase-topline">
           <span className="project-showcase-category">{project.type}</span>
-          <span className="project-showcase-number">{project.number} / 03</span>
         </div>
         <div>
           <h3>{project.title}</h3>
@@ -281,7 +315,7 @@ function App() {
         <section className="section wrap project-section project-showcase-section" id="projects">
           <div className="project-showcase-section-title">
             <p className="eyebrow">03 / SELECTED WORK</p>
-            <h2>프로젝트<span className="skills-period">.</span></h2>
+            <h2>프로젝트</h2>
             <p>개발한 게임과 직접 담당한 시스템을 소개합니다. 프로젝트를 선택하면 구현 과정과 문제 해결 경험을 볼 수 있습니다.</p>
           </div>
           <div className="project-showcase-list">{projects.map(project => <ProjectCard key={project.title} project={project} onOpen={setSelected} />)}</div>
