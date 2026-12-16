@@ -20,7 +20,7 @@ function Letter() {
   return (
     <>
       <header className="site-header letter-header">
-        <a href="./#about" className="brand">HABIN<span className="brand-dot">.</span>SONG</a>
+        <a href="./#about" className="brand">송하빈</a>
         <nav aria-label="자기소개서 메뉴">
           <a href="./#about">포트폴리오</a>
           <a href="#자기소개">자기소개</a>
