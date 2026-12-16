@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { projectDetails } from './projectDetails.js';
 
 const projects = [
   {
@@ -68,6 +69,19 @@ function ProjectCard({ project, onOpen }) {
 
 function App() {
   const [selected, setSelected] = useState(null);
+  useEffect(() => {
+    if (!selected) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selected]);
   return (
     <>
       <header className="site-header">
@@ -137,16 +151,37 @@ function App() {
 
       {selected && (
         <div className="dialog-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }}>
-          <section className="dialog" role="dialog" aria-modal="true" aria-label={`${selected.title} 상세 정보`}>
+          <section className="dialog case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-title">
             <button className="dialog-close" onClick={() => setSelected(null)} aria-label="닫기">✕</button>
             <p className="eyebrow">{selected.type}</p>
-            <h2>{selected.title}</h2>
-            <p>{selected.detail}</p>
+            <h2 id="case-title">{selected.title}</h2>
+            <p className="case-overview">{projectDetails[selected.title].overview}</p>
             {selected.image && <div className="dialog-image"><img src={selected.image} alt={`${selected.title} 프로젝트 이미지`} /><small>{selected.imageNote}</small></div>}
+            <div className="case-facts">
+              <div><span>개발 기간</span><strong>{projectDetails[selected.title].period}</strong></div>
+              <div><span>개발 인원</span><strong>{projectDetails[selected.title].people}</strong></div>
+              <div><span>담당 역할</span><strong>{projectDetails[selected.title].role}</strong></div>
+            </div>
             <h3>주요 구현 기능</h3>
-            <ul>{selected.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+            <div className="case-features">
+              {projectDetails[selected.title].features.map((item,index) => (
+                <div key={item.title} className="case-feature">
+                  <span className="case-feature-index">0{index+1}</span>
+                  <div><h4>{item.title}</h4><p>{item.text}</p></div>
+                </div>
+              ))}
+            </div>
+            <h3>문제 해결 경험</h3>
+            <div className="case-troubleshooting">
+              <div><span>PROBLEM</span><p>{projectDetails[selected.title].problem}</p></div>
+              <div><span>SOLUTION</span><p>{projectDetails[selected.title].solution}</p></div>
+              <div><span>RESULT</span><p>{projectDetails[selected.title].result}</p></div>
+            </div>
             <div className="tags">{selected.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
-            <a href={selected.github} target="_blank" rel="noreferrer" className="primary-link">GitHub 저장소 보기 ↗</a>
+            <div className="case-links">
+              <a href={selected.github} target="_blank" rel="noreferrer" className="primary-link">GitHub 저장소 ↗</a>
+              {projectDetails[selected.title].links.map(item => <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="secondary-link">{item.label} ↗</a>)}
+            </div>
           </section>
         </div>
       )}
