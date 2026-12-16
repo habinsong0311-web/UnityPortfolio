@@ -22,7 +22,8 @@ const projects = [
     detail: '드래곤의 공격 패턴과 협동 기믹이 중심인 3D 백뷰 보스 레이드 게임입니다.',
     skills: ['Unity', 'C#', 'Photon PUN'],
     theme: 'dragon',
-    image: 'https://img.youtube.com/vi/3C7RIjY-0ko/hqdefault.jpg',
+    image: './images/dragon-slayer.webp',
+    fallbackImage: 'https://img.youtube.com/vi/3C7RIjY-0ko/hqdefault.jpg',
     imageNote: 'Dragon Slayer 플레이 영상의 미리보기 이미지',
     github: 'https://github.com/habinsong0311-web/BossRaid',
     highlights: ['드래곤 보스 AI 및 스킬 선택', '공격 패턴·예고·피격 판정', '제단 파괴 협동 기믹'],
@@ -34,7 +35,8 @@ const projects = [
     detail: '상황에 따라 행동을 선택하는 적 AI와 덱 편집 기능을 구현한 턴제 카드 게임입니다.',
     skills: ['Unity', 'C#', 'ScriptableObject'],
     theme: 'card',
-    image: 'https://raw.githubusercontent.com/habinsong0311-web/CardGame/main/Assets/AiImage/Battle.png',
+    image: './images/card-game.webp',
+    fallbackImage: 'https://raw.githubusercontent.com/habinsong0311-web/CardGame/main/Assets/AiImage/Battle.png',
     imageNote: '프로젝트 저장소의 전투 이미지 에셋',
     github: 'https://github.com/habinsong0311-web/CardGame',
     highlights: ['전장 상태 기반 적 AI', 'Dictionary 캐싱을 통한 불필요한 계산 감소', '덱 편집 및 카드 데이터 관리'],
@@ -64,7 +66,15 @@ function ProjectCard({ project, onOpen }) {
             src={project.image}
             loading="lazy"
             alt={`${project.title} 프로젝트 대표 이미지`}
-            onError={(event) => { event.currentTarget.style.display = 'none'; }}
+            onError={(event) => {
+              const image = event.currentTarget;
+              if (project.fallbackImage && !image.dataset.fallbackUsed) {
+                image.dataset.fallbackUsed = 'true';
+                image.src = project.fallbackImage;
+              } else {
+                image.style.display = 'none';
+              }
+            }}
           />
         )}
         <span className="project-image-index">{project.number} / SELECTED PROJECT</span>
