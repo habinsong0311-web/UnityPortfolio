@@ -147,3 +147,14 @@ html,body{background:var(--surface);color:var(--text)}
   .hero-intro-role{font-size:18px}
   .hero-intro-scroll{right:24px;bottom:24px}
 }
+
+/* Compact ABOUT ME section inspired by the supplied dark reference screenshot. */
+.about-spotlight{background:var(--surface);color:var(--text);border-bottom:1px solid var(--border)}
+.about-spotlight-inner{max-width:1216px}
+.about-label{font-size:12px;font-weight:800;letter-spacing:.14em;color:#4984ec;margin:0 0 23px}
+.about-spotlight h2{font-size:clamp(48px,6.2vw,75px);font-weight:800;letter-spacing:-.075em;line-height:1.13;margin:0 0 37px}
+.about-summary{max-width:920px}
+.about-summary p{font-size:clamp(15px,1.38vw,18px);line-height:2;word-break:keep-all;overflow-wrap:break-word;color:var(--text-muted);margin:0 0 21px}
+.about-letter-button{display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:13px 16px;background:#3479ec;border-radius:5px;font-size:14px;font-weight:700;color:#fff;margin-top:15px;transition:background .2s,transform .2s}
+.about-letter-button:hover{background:#2466da;transform:translateY(-2px)}
+@media(max-width:680px){.about-spotlight h2{margin-bottom:28px}.about-summary p{line-height:1.9}}
