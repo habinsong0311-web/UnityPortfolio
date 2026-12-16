@@ -69,6 +69,24 @@ function ProjectCard({ project, onOpen }) {
 
 function App() {
   const [selected, setSelected] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('portfolio-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // Browsers may block access to localStorage.
+    }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // Theme switching still works without storage access.
+    }
+  }, [theme]);
   useEffect(() => {
     if (!selected) return undefined;
     const onKeyDown = (event) => {
@@ -87,7 +105,20 @@ function App() {
       <header className="site-header">
         <a href="#home" className="brand">HABIN<span className="brand-dot">.</span>SONG</a>
         <nav aria-label="주 메뉴">{nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav>
-        <a className="header-contact" href="mailto:habinsong0311@gmail.com">Get in touch ↗</a>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
+            aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+            title={theme === 'dark' ? '라이트 모드' : '다크 모드'}
+            aria-pressed={theme === 'dark'}
+          >
+            <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+            <span className="theme-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+          <a className="header-contact" href="mailto:habinsong0311@gmail.com">Get in touch ↗</a>
+        </div>
       </header>
 
       <main>
