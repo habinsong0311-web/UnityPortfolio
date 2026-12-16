@@ -10,6 +10,7 @@ const projects = [
     skills: ['Unity', 'C#', 'ScriptableObject'],
     theme: 'potion',
     image: 'https://raw.githubusercontent.com/habinsong0311-web/Pomunculus/main/Assets/KMS/Sprites/Title/Title_Pomunculus_1920x1080.png',
+    imageFit: 'contain',
     imageNote: '프로젝트 저장소의 타이틀 이미지',
     github: 'https://github.com/habinsong0311-web/Pomunculus',
     highlights: ['원소 기반 포션 제작·조합 기록', '상태 이상 기반 채집·드롭', '인벤토리·포션 단축 슬롯'],
