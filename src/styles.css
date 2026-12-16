@@ -93,3 +93,57 @@ html,body{background:var(--surface);color:var(--text)}
 @media(max-width:800px){.header-actions{gap:10px}.theme-toggle{padding:8px 10px}}
 @media(max-width:510px){.theme-label{display:none}.site-header nav{gap:9px}.theme-toggle{padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
+
+
+/* Intro hero: dark, typography-led composition inspired by the supplied reference. */
+.hero-intro{
+  min-height:min(760px,calc(100svh - 88px));
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.hero-intro:before{
+  content:'';
+  position:absolute;
+  inset:auto -12% -52% 35%;
+  height:85%;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(56,111,221,.085),transparent 67%);
+}
+.hero-intro-inner{width:100%;position:relative;z-index:1;padding-top:90px;padding-bottom:90px}
+.hero-intro-content{max-width:1040px}
+.hero-portfolio-label{color:#4b89f4;letter-spacing:.15em;font-size:13px;font-weight:800;margin:0 0 24px}
+.hero-name-line{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:25px;row-gap:2px}
+.hero-name-line h1{font-size:clamp(82px,11.5vw,160px);font-weight:800;letter-spacing:-.09em;line-height:1.1;margin:0;color:var(--text-strong)}
+.hero-name-line>span{color:var(--text-subtle);font-size:19px;letter-spacing:.035em;font-weight:800}
+.hero-intro-role{font-size:clamp(18px,2.1vw,28px);font-weight:700;letter-spacing:-.04em;line-height:1.55;margin:26px 0 37px;color:var(--text-strong)}
+.mobile-break{display:none}
+.hero-intro-links{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:4px;gap:4px;background:var(--surface-soft)}
+.hero-intro-links a{font-size:14px;font-weight:700;padding:12px 18px;border-radius:999px;transition:background .2s,color .2s}
+.hero-github-link{background:#3479ec;color:#fff}
+.hero-github-link:hover{background:#1e62d3}
+.hero-email-link{color:var(--text)}
+.hero-email-link:hover{background:var(--border)}
+.hero-intro-scroll{position:absolute;right:35px;bottom:28px;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.09em;font-weight:700;color:var(--text-subtle)}
+:root[data-theme="light"] .hero-intro:before{background:radial-gradient(ellipse at center,rgba(56,111,221,.07),transparent 67%)}
+@media(max-width:800px){
+  .hero-intro{min-height:calc(82svh - 70px)}
+  .hero-intro-inner{padding-top:80px;padding-bottom:90px}
+  .hero-name-line h1{font-size:clamp(72px,14vw,118px)}
+  .hero-name-line>span{font-size:14px}
+  .hero-intro-role{font-size:clamp(18px,3vw,23px)}
+}
+@media(max-width:510px){
+  .hero-intro{min-height:calc(78svh - 70px)}
+  .hero-intro-inner{padding-top:75px}
+  .hero-name-line{gap:4px 17px}
+  .hero-name-line h1{font-size:clamp(70px,19vw,100px)}
+  .hero-name-line>span{font-size:12px}
+  .hero-portfolio-label{font-size:11px}
+  .mobile-break{display:block}
+  .hero-intro-role{font-size:18px}
+  .hero-intro-scroll{right:24px;bottom:24px}
+}
