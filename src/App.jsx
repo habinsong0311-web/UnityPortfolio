@@ -140,14 +140,15 @@ function App() {
           </div>
         </section>
 
-        <section className="section soft-bg" id="about">
-          <div className="wrap two-column">
-            <div className="section-heading"><p className="eyebrow">01 / ABOUT ME</p><h2>기능 구현을 넘어,<br />구조를 고민합니다.</h2></div>
-            <div className="about-content">
-              <p className="lead">문제가 발생했을 때 원인을 파악하고, 불필요한 연산과 복잡한 흐름을 개선하는 과정을 중요하게 생각합니다.</p>
-              <p>개인 프로젝트 Card Game에서는 적 AI의 공격 후보를 매번 다시 계산하는 구조를 개선했습니다. Dictionary에 계산 결과를 저장하고, 유닛 상태가 변경되는 경우에만 필요한 후보를 갱신하도록 수정했습니다.</p>
-              <p>팀 프로젝트 Dragon Slayer에서는 보스 개발과 함께 네트워크 구현을 맡으며, 제한된 일정 안에서 핵심 기능을 완성하기 위해 우선순위를 조정했습니다.</p>
+        <section className="section about-spotlight" id="about">
+          <div className="wrap about-spotlight-inner">
+            <p className="about-label">01 / ABOUT ME</p>
+            <h2>자기소개</h2>
+            <div className="about-summary">
+              <p>Unity와 C#을 기반으로 개인 및 팀 프로젝트를 개발하며, 게임 시스템의 흐름과 구조를 고민해 왔습니다. 기능을 구현하는 것에 그치지 않고, 문제의 원인을 파악해 개선하는 과정을 중요하게 생각합니다.</p>
+              <p>Card Game에서는 적 AI의 공격 후보를 캐싱해 반복 계산을 줄였고, Dragon Slayer에서는 보스 개발과 네트워크 구현을 함께 맡아 팀의 핵심 기능을 완성했습니다.</p>
             </div>
+            <a className="about-letter-button" href="./letter.html#자기소개">자기소개서 <span aria-hidden="true">›</span></a>
           </div>
         </section>
 
