@@ -39,11 +39,11 @@ const projects = [
 ];
 
 const nav = [
-  ['About', '#about'],
-  ['Skills', '#skills'],
-  ['Projects', '#projects'],
-  ['Experience', '#experience'],
-  ['Contact', '#contact'],
+  ['소개', '#about'],
+  ['경력', '#experience'],
+  ['기술 스택', '#skills'],
+  ['프로젝트', '#projects'],
+  ['연락처', '#contact'],
 ];
 
 function ProjectCard({ project, onOpen }) {
@@ -69,6 +69,28 @@ function ProjectCard({ project, onOpen }) {
 
 function App() {
   const [selected, setSelected] = useState(null);
+  const [activeSection, setActiveSection] = useState(() => window.location.hash || '#home');
+  useEffect(() => {
+    const sections = ['about', 'experience', 'skills', 'projects', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) setActiveSection('#' + visible[0].target.id);
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.2, 0.4, 0.6] }
+    );
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    const syncHash = () => setActiveSection(window.location.hash || '#home');
+    window.addEventListener('hashchange', syncHash);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('hashchange', syncHash);
+    };
+  }, []);
   const [theme, setTheme] = useState(() => {
     try {
       const saved = window.localStorage.getItem('portfolio-theme');
@@ -104,7 +126,7 @@ function App() {
     <>
       <header className="site-header">
         <a href="#home" className="brand">송하빈</a>
-        <nav aria-label="주 메뉴">{nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav>
+        <nav aria-label="주 메뉴">{nav.map(([label, href]) => <a href={href} key={href} className={activeSection === href ? "active" : undefined} aria-current={activeSection === href ? "location" : undefined}>{label}</a>)}</nav>
         <div className="header-actions">
           <button
             type="button"
