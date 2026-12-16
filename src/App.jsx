@@ -76,7 +76,7 @@ function App() {
     } catch {
       // Browsers may block access to localStorage.
     }
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark';
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -122,15 +122,22 @@ function App() {
       </header>
 
       <main>
-        <section className="hero wrap" id="home">
-          <div className="hero-topline"><span className="status-dot" /> UNITY CLIENT DEVELOPER <span className="hero-index">PORTFOLIO / 2026</span></div>
-          <div className="hero-main">
-            <p className="hero-kicker">안녕하세요. Unity 클라이언트 개발자 송하빈입니다.</p>
-            <h1>문제의 원인을<br /><em>분석하고</em> 개선하는<br />개발자입니다<span className="accent">.</span></h1>
-            <p className="hero-description">단순히 기능을 구현하는 데 그치지 않고, 데이터의 흐름과 시스템 구조를 살피며 더 나은 해결 방법을 고민합니다.</p>
-            <div className="hero-actions"><a href="#projects" className="primary-link">프로젝트 살펴보기 <span>↘</span></a><a href="https://github.com/habinsong0311-web" target="_blank" rel="noreferrer" className="secondary-link">GitHub ↗</a></div>
+        <section className="hero hero-intro" id="home">
+          <div className="wrap hero-intro-inner">
+            <div className="hero-intro-content">
+              <p className="hero-portfolio-label">PORTFOLIO</p>
+              <div className="hero-name-line">
+                <h1>송하빈</h1>
+                <span>SONG HABIN</span>
+              </div>
+              <p className="hero-intro-role">문제의 원인을 분석하고 개선하는<br className="mobile-break" /> Unity 클라이언트 개발자</p>
+              <div className="hero-intro-links" aria-label="프로필 링크">
+                <a href="https://github.com/habinsong0311-web" target="_blank" rel="noreferrer" className="hero-github-link">GitHub ↗</a>
+                <a href="mailto:habinsong0311@gmail.com" className="hero-email-link">이메일</a>
+              </div>
+            </div>
+            <a className="hero-intro-scroll" href="#about" aria-label="소개 섹션으로 이동">SCROLL DOWN <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
         </section>
 
         <section className="section soft-bg" id="about">
