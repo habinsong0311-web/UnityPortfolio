@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         letter: resolve(import.meta.dirname, 'letter.html'),
+        doc: resolve(import.meta.dirname, 'doc.html'),
       },
     },
   },

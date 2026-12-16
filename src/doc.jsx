@@ -1,0 +1,22 @@
+import React, {useEffect,useState,useRef} from 'react';
+import {createRoot} from 'react-dom/client';
+import {pomunculusDocument} from './pomunculusDocument.js';
+import './styles.css';
+import './doc.css';
+const toc=[['1-개요','1. 게임 소개 및 다운로드'],['2-프로젝트-개요','2. 프로젝트 개요'],['3-구현-내용','3. 구현 내용'],['feature-1','원소 기반 포션 제작 및 조합 기록'],['feature-2','상태 이상 기반 채집·드롭'],['feature-3','인벤토리와 포션 단축 슬롯'],['4-트러블-슈팅','4. 트러블 슈팅 경험']];
+function Doc(){
+ const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{return 'dark'}});
+ const [active,setActive]=useState('1-개요');
+ const body=useRef(null);
+ useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;try{localStorage.setItem('portfolio-theme',theme)}catch{}},[theme]);
+ useEffect(()=>{
+   const sync=()=>{const current=toc.filter(([id])=>{const el=document.getElementById(id);return el&&el.getBoundingClientRect().top<=150});setActive(current.at(-1)?.[0]||toc[0][0]);};
+   const jump=()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()}catch{}};
+   jump();sync();window.addEventListener('scroll',sync,{passive:true});window.addEventListener('hashchange',jump);
+   return()=>{window.removeEventListener('scroll',sync);window.removeEventListener('hashchange',jump)};
+ },[]);
+ return <><header className="site-header doc-header"><a className="brand" href="./#p-pomunculus">송하빈</a><div className="doc-header-actions"><a href="./#p-pomunculus">← 포트폴리오</a><button className="theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button">{theme==='dark'?'☀ 라이트 모드':'☾ 다크 모드'}</button></div></header>
+ <main className="doc-wrap"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>Pomunculus</h1><p>기술 문서 · Unity 클라이언트 개발</p><div className="potion-editorial-actions"><a href="https://www.youtube.com/watch?v=rT9nOordQcU" target="_blank" rel="noreferrer">시연 영상 ↗</a><a href="https://github.com/ShimJitae/Pomunculus" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://app.notion.com/p/4296c367da9580ba80e9e0fc480d6cf9" target="_blank" rel="noreferrer">Notion 원문 ↗</a></div></div>
+ <div className="doc-layout"><aside className="doc-sidebar"><p>목차</p><nav aria-label="기술 문서 목차">{toc.map(([id,label])=><a key={id} href={'#'+id} className={(id.startsWith('feature')?'sub ':'')+(active===id?'active':'')} aria-current={active===id?'location':undefined}>{label}</a>)}</nav></aside><article ref={body} className="doc-article" dangerouslySetInnerHTML={{__html:pomunculusDocument}}/></div><footer className="doc-footer"><a href="./#p-pomunculus">← 프로젝트로 돌아가기</a><a href="#1-개요">맨 위로 ↑</a></footer></main></>;
+}
+createRoot(document.getElementById('root')).render(<Doc/>);

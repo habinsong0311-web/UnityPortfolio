@@ -72,7 +72,7 @@ function ProjectCard({ project, onOpen }) {
             </div>
             <div className="potion-editorial-actions">
               <a className="potion-action-primary" href="https://www.youtube.com/watch?v=rT9nOordQcU" target="_blank" rel="noreferrer">시연 영상 <span>›</span></a>
-              <button type="button" className="potion-action-primary" onClick={() => onOpen(project)}>상세 문서 <span>›</span></button>
+              <a className="potion-action-primary" href="./doc.html?p=pomunculus#1-개요">상세 문서 <span>›</span></a>
               <a href="https://devel-rocket.itch.io/pomunculus" target="_blank" rel="noreferrer">게임 다운로드 <span>›</span></a>
               <a href="https://github.com/ShimJitae/Pomunculus" target="_blank" rel="noreferrer">GitHub <span>›</span></a>
             </div>
