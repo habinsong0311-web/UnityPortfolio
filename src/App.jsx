@@ -117,7 +117,6 @@ function App() {
             <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
             <span className="theme-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
-          <a className="header-contact" href="mailto:habinsong0311@gmail.com">Get in touch ↗</a>
         </div>
       </header>
 
@@ -209,11 +208,6 @@ function App() {
               <span className="skills-simple-icon" aria-hidden="true">⑂</span>
               <h3>Git · GitHub</h3>
               <p>프로젝트 소스 관리 및 팀 협업</p>
-            </article>
-            <article className="skills-simple-item">
-              <span className="skills-simple-icon" aria-hidden="true">▦</span>
-              <h3>Jira</h3>
-              <p>작업 항목과 프로젝트 일정 관리</p>
             </article>
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">▣</span>
