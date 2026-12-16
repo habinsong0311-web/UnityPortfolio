@@ -103,7 +103,7 @@ function App() {
   return (
     <>
       <header className="site-header">
-        <a href="#home" className="brand">HABIN<span className="brand-dot">.</span>SONG</a>
+        <a href="#home" className="brand">송하빈</a>
         <nav aria-label="주 메뉴">{nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav>
         <div className="header-actions">
           <button
@@ -152,47 +152,73 @@ function App() {
           </div>
         </section>
 
-        <section className="section wrap skill-section" id="skills">
-          <div className="section-title-row skills-heading">
-            <div>
-              <p className="eyebrow">02 / TECH STACK</p>
-              <h2>Skills <span className="skills-amp">&</span> Tools<span className="skills-period">.</span></h2>
-              <p className="skills-intro">Unity 게임 제작에 사용하는 기술과 협업 도구를 분야별로 정리했습니다.</p>
-            </div>
-            <span className="skills-count">FOUR CATEGORIES&nbsp; / &nbsp;01 — 04</span>
+        <section className="section wrap skills-simple-section" id="skills">
+          <div className="skills-simple-header">
+            <p className="eyebrow">02 / TECH STACK</p>
+            <h2>기술 스택</h2>
           </div>
-          <div className="skill-grid skill-grid-redesign">
-            <article className="skill-box skill-card skill-language">
-              <div className="skill-card-top"><span className="skill-index">01 / LANGUAGE</span><span className="skill-symbol" aria-hidden="true">C#</span></div>
-              <div className="skill-card-content">
-                <h3>C#</h3>
-                <p>게임 로직과 시스템 구현</p>
-              </div>
-              <div className="skill-card-bottom"><span className="skill-chip">Programming</span><span aria-hidden="true" className="skill-card-arrow">↗</span></div>
+
+          <div className="skills-simple-grid">
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">◈</span>
+              <h3>Unity</h3>
+              <p>2D 턴제 카드 게임과 3D 협동 보스 레이드 제작</p>
+              <p>Behavior Graph로 보스 AI 및 공격 패턴 구현</p>
+              <p>UI, 애니메이션, 피격 판정 시스템 개발</p>
             </article>
-            <article className="skill-box skill-card skill-engine">
-              <div className="skill-card-top"><span className="skill-index">02 / ENGINE</span><span className="skill-symbol skill-symbol-unity" aria-hidden="true">◈</span></div>
-              <div className="skill-card-content">
-                <h3>Unity</h3>
-                <p>2D · 3D 게임 클라이언트 제작</p>
-              </div>
-              <div className="skill-card-bottom"><span className="skill-chip">Game Engine</span><span aria-hidden="true" className="skill-card-arrow">↗</span></div>
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon skills-code-icon" aria-hidden="true">&lt;/&gt;</span>
+              <h3>C#</h3>
+              <p>전장 상황을 평가하는 점수 기반 적 AI 구현</p>
+              <p>Dictionary 캐싱으로 공격 후보 반복 계산 감소</p>
+              <p>이벤트를 활용한 상태 변경 감지 및 갱신</p>
             </article>
-            <article className="skill-box skill-card skill-version">
-              <div className="skill-card-top"><span className="skill-index">03 / VERSION CONTROL</span><span className="skill-symbol skill-symbol-branch" aria-hidden="true">⑂</span></div>
-              <div className="skill-card-content">
-                <h3>Git <span className="skill-plus">/</span> GitHub</h3>
-                <p>버전 관리와 코드 협업</p>
-              </div>
-              <div className="skill-card-bottom"><span className="skill-chip">Version Control</span><span aria-hidden="true" className="skill-card-arrow">↗</span></div>
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">▤</span>
+              <h3>데이터 처리</h3>
+              <p>ScriptableObject로 카드·포션 데이터 관리</p>
+              <p>JSON으로 덱 정보 저장 및 불러오기</p>
+              <p>재료 ID 정렬로 포션 조합 중복 기록 방지</p>
             </article>
-            <article className="skill-box skill-card skill-team">
-              <div className="skill-card-top"><span className="skill-index">04 / COLLABORATION</span><span className="skill-symbol skill-symbol-team" aria-hidden="true">◎</span></div>
-              <div className="skill-card-content">
-                <h3>Jira <span className="skill-plus">/</span> Notion</h3>
-                <p>일정 관리와 프로젝트 문서화</p>
-              </div>
-              <div className="skill-card-bottom"><span className="skill-chip">Collaboration</span><span aria-hidden="true" className="skill-card-arrow">↗</span></div>
+          </div>
+
+          <h3 className="skills-subheading">라이브러리 · 네트워크</h3>
+          <div className="skills-simple-grid">
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">⌁</span>
+              <h3>Photon PUN</h3>
+              <p>협동 보스 레이드 멀티플레이 구현</p>
+              <p>RPC와 네트워크 시간을 이용한 제단 기믹 동기화</p>
+            </article>
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">◇</span>
+              <h3>Firebase</h3>
+              <p>프로젝트에서 데이터 관리 및 연동에 활용</p>
+            </article>
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">⌇</span>
+              <h3>DOTween</h3>
+              <p>카드 공격 이동과 피격 애니메이션 구현</p>
+              <p>동시 애니메이션 충돌 문제 수정</p>
+            </article>
+          </div>
+
+          <h3 className="skills-subheading">협업 도구</h3>
+          <div className="skills-simple-grid skills-tools-grid">
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">⑂</span>
+              <h3>Git · GitHub</h3>
+              <p>프로젝트 소스 관리 및 팀 협업</p>
+            </article>
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">▦</span>
+              <h3>Jira</h3>
+              <p>작업 항목과 프로젝트 일정 관리</p>
+            </article>
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">▣</span>
+              <h3>Notion</h3>
+              <p>기획 및 기술 문서 정리</p>
             </article>
           </div>
         </section>
