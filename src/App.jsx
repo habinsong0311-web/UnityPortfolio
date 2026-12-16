@@ -21,6 +21,8 @@ const projects = [
     detail: '드래곤의 공격 패턴과 협동 기믹이 중심인 3D 백뷰 보스 레이드 게임입니다.',
     skills: ['Unity', 'C#', 'Photon PUN'],
     theme: 'dragon',
+    image: 'https://img.youtube.com/vi/3C7RIjY-0ko/hqdefault.jpg',
+    imageNote: 'Dragon Slayer 플레이 영상의 미리보기 이미지',
     github: 'https://github.com/habinsong0311-web/BossRaid',
     highlights: ['드래곤 보스 AI 및 스킬 선택', '공격 패턴·예고·피격 판정', '제단 파괴 협동 기믹'],
   },
@@ -47,21 +49,47 @@ const nav = [
 ];
 
 function ProjectCard({ project, onOpen }) {
+  const info = projectDetails[project.title];
   return (
-    <article className="project-card">
-      <button className={`project-visual ${project.theme} ${project.image ? 'has-image' : ''}`} onClick={() => onOpen(project)} aria-label={`${project.title} 상세 보기`}>
-        {project.image && <img className="project-cover" src={project.image} loading="lazy" alt={`${project.title} 프로젝트 이미지`} />}
-        <span className="visual-label">{project.number} / SELECTED WORK</span>
-        <span className="visual-title">{project.title}</span>
-        <span className="visual-arrow" aria-hidden="true">↗</span>
+    <article className={`project-showcase project-showcase-${project.theme}`}>
+      <button
+        type="button"
+        className="project-showcase-image"
+        onClick={() => onOpen(project)}
+        aria-label={`${project.title} 프로젝트 자세히 보기`}
+      >
+        {project.image && (
+          <img
+            src={project.image}
+            loading="lazy"
+            alt={`${project.title} 프로젝트 대표 이미지`}
+            onError={(event) => { event.currentTarget.style.display = 'none'; }}
+          />
+        )}
+        <span className="project-image-index">{project.number} / SELECTED PROJECT</span>
+        <span className="project-image-action" aria-hidden="true">자세히 보기 <span>↗</span></span>
       </button>
-      <div className="project-meta">
-        <div>
-          <p className="eyebrow">{project.type}</p>
-          <h3>{project.title}</h3>
-          <p>{project.detail}</p>
+      <div className="project-showcase-content">
+        <div className="project-showcase-topline">
+          <span className="project-showcase-category">{project.type}</span>
+          <span className="project-showcase-number">{project.number} / 03</span>
         </div>
-        <button className="text-button" onClick={() => onOpen(project)}>자세히 보기 <span aria-hidden="true">↗</span></button>
+        <div>
+          <h3>{project.title}</h3>
+          <p className="project-showcase-overview">{info.overview}</p>
+        </div>
+        <dl className="project-showcase-facts">
+          <div><dt>기간</dt><dd>{info.period}</dd></div>
+          <div><dt>인원</dt><dd>{info.people}</dd></div>
+          <div><dt>담당</dt><dd>{info.role}</dd></div>
+        </dl>
+        <div className="project-showcase-tags" aria-label="기술 스택">
+          {project.skills.map(skill => <span key={skill}>{skill}</span>)}
+        </div>
+        <div className="project-showcase-actions">
+          <button className="project-showcase-detail" type="button" onClick={() => onOpen(project)}>프로젝트 상세 보기 <span aria-hidden="true">↗</span></button>
+          <a href={project.github} target="_blank" rel="noreferrer" className="project-showcase-repository">GitHub ↗</a>
+        </div>
       </div>
     </article>
   );
@@ -239,9 +267,13 @@ function App() {
           </div>
         </section>
 
-        <section className="section wrap project-section" id="projects">
-          <div className="section-title-row"><div><p className="eyebrow">03 / SELECTED WORK</p><h2>Projects<span className="accent">.</span></h2></div><p>직접 참여한 프로젝트와 주요 구현 내용을 소개합니다.</p></div>
-          <div className="project-grid">{projects.map(project => <ProjectCard key={project.title} project={project} onOpen={setSelected} />)}</div>
+        <section className="section wrap project-section project-showcase-section" id="projects">
+          <div className="project-showcase-section-title">
+            <p className="eyebrow">03 / SELECTED WORK</p>
+            <h2>프로젝트<span className="skills-period">.</span></h2>
+            <p>개발한 게임과 직접 담당한 시스템을 소개합니다. 프로젝트를 선택하면 구현 과정과 문제 해결 경험을 볼 수 있습니다.</p>
+          </div>
+          <div className="project-showcase-list">{projects.map(project => <ProjectCard key={project.title} project={project} onOpen={setSelected} />)}</div>
         </section>
 
         <section className="section soft-bg" id="experience">
