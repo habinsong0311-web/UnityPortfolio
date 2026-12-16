@@ -247,3 +247,32 @@ html,body{background:var(--surface);color:var(--text)}
 .site-header .header-actions{margin-left:auto}
 .skills-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:750px}
 @media(max-width:600px){.skills-tools-grid{grid-template-columns:1fr}}
+
+/* Header alignment: left-side name, right-aligned Korean section links and adjacent theme switcher. */
+.site-header{gap:24px}
+.site-header nav{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:30px;min-width:0}
+.site-header nav a{color:var(--text-muted);font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;padding:10px 0 8px;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}
+.site-header nav a:hover{color:var(--text)}
+.site-header nav a.active{color:var(--text-strong);border-bottom-color:#4b89f4}
+.site-header .header-actions{margin-left:4px;flex-shrink:0}
+.site-header .theme-toggle{min-height:36px;border-radius:999px;padding:7px 15px}
+@media(max-width:1000px){
+ .site-header{gap:16px}
+ .site-header nav{gap:17px}
+ .site-header nav a{font-size:13px}
+ .site-header .header-actions{margin-left:0}
+}
+@media(max-width:720px){
+ .site-header{padding-left:15px;padding-right:15px;gap:8px}
+ .site-header nav{gap:10px}
+ .site-header nav a{font-size:11px}
+ .site-header .theme-toggle{padding:7px 10px}
+}
+@media(max-width:510px){
+ .site-header{flex-wrap:wrap;height:auto;min-height:70px;padding-top:12px;padding-bottom:10px}
+ .site-header .brand{margin-right:auto}
+ .site-header .header-actions{order:1}
+ .site-header nav{order:2;flex-basis:100%;margin-left:0;justify-content:space-between;gap:7px}
+ .site-header nav a{display:inline-block!important;font-size:11px;padding:6px 0}
+ .site-header .theme-toggle{min-height:32px}
+}
