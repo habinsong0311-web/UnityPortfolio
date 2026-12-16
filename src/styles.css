@@ -438,3 +438,29 @@ html,body{background:var(--surface);color:var(--text)}
     padding: 21px;
   }
 }
+
+
+/* Reference-inspired Pomunculus overview: content left, full artwork right. */
+.project-showcase-list:has(.potion-editorial){max-width:none;gap:46px}
+.project-showcase-list>.project-showcase{width:100%;max-width:1000px;margin-inline:auto}
+.potion-editorial{padding:10px 0 38px;border-bottom:1px solid var(--border)}
+.potion-editorial-main{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:45px;align-items:center}
+.potion-editorial-copy h3{font-size:clamp(32px,4.2vw,55px);font-weight:800;letter-spacing:-.06em;line-height:1.15;margin:0 0 14px;color:var(--text-strong)}
+.potion-editorial-intro{font-size:14px;line-height:1.8;color:var(--text-muted);margin:0 0 20px;word-break:keep-all}
+.potion-editorial-facts{margin:0 0 18px;display:grid;gap:6px}
+.potion-editorial-facts>div{display:grid;grid-template-columns:39px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.65}
+.potion-editorial-facts dt{color:var(--text-subtle)}
+.potion-editorial-facts dd{margin:0;color:var(--text);word-break:keep-all}
+.potion-editorial .project-showcase-tags{gap:6px}
+.potion-editorial .project-showcase-tags span{border:0;background:var(--surface-soft);color:var(--text);font-size:11px;padding:5px 9px}
+.potion-editorial-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:27px}
+.potion-editorial-actions a,.potion-editorial-actions button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:39px;padding:10px 12px;border:1px solid var(--border);border-radius:4px;background:var(--surface-soft);color:var(--text);font-size:13px;font-weight:700;cursor:pointer}
+.potion-editorial-actions .potion-action-primary{background:#3479ec;border-color:#3479ec;color:#fff}
+.potion-editorial-actions a:hover,.potion-editorial-actions button:hover{border-color:#3479ec}
+.potion-editorial-actions .potion-action-primary:hover{background:#245fc0}
+.potion-editorial-cover{padding:0;display:block;width:100%;border:0;border-radius:9px;overflow:hidden;background:transparent;cursor:pointer}
+.potion-editorial-cover img{display:block;width:100%;height:auto;object-fit:contain}
+.potion-editorial-focus{margin-top:24px;max-width:900px}
+.potion-editorial-focus h4{font-size:14px;color:#6c9cff;margin:0 0 8px;font-weight:800}
+.potion-editorial-focus p{font-size:14px;line-height:1.9;color:var(--text-muted);margin:0;word-break:keep-all}
+@media(max-width:850px){.potion-editorial-main{grid-template-columns:1fr;gap:24px}.potion-editorial-cover{max-width:700px}.potion-editorial-focus{margin-top:20px}}
