@@ -2,7 +2,7 @@
 export const projectDetails = {
   'PomunCulus': {
     period: '2026.11.02 – 2026.12.08',
-    people: '5명 · 팀 프로젝트',
+    people: '5명 · 기업 협약 팀 프로젝트',
     role: '포션 제작·조합 기록, 상태 이상 기반 채집·드롭, 인벤토리·포션 단축 슬롯',
     overview: '재료를 모아 포션을 제작하고 던져 싸우는 3D 액션 생존 게임입니다. 최대 5명이 온라인으로 협동할 수 있습니다.',
     features: [
