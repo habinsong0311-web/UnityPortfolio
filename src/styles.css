@@ -225,3 +225,20 @@ html,body{background:var(--surface);color:var(--text)}
 @media(max-width:600px){.skills-count{align-self:start}.skill-grid-redesign{gap:12px}.skill-grid-redesign .skill-card{min-height:222px;padding:19px 17px 17px;gap:20px}.skill-symbol{width:43px;height:43px;font-size:19px}.skill-symbol-unity,.skill-symbol-branch,.skill-symbol-team{font-size:29px}.skill-card-content h3{font-size:19px}.skill-index{font-size:9px}.skill-card-content p{font-size:12px}.skill-chip{font-size:10px}}
 @media(max-width:390px){.skill-grid-redesign{grid-template-columns:1fr}.skill-grid-redesign .skill-card{min-height:200px}}
 @media(prefers-reduced-motion:reduce){.skill-grid-redesign .skill-card{transition:none}.skill-grid-redesign .skill-card:hover{transform:none}}
+
+
+/* Minimal three-column technical skills, following the supplied visual reference. */
+.skills-simple-section{border-bottom:1px solid var(--border)}
+.skills-simple-header{margin-bottom:38px}
+.skills-simple-header .eyebrow{margin-bottom:12px}
+.skills-simple-header h2{font-size:clamp(46px,6vw,72px);font-weight:800;letter-spacing:-.065em;line-height:1.2}
+.skills-simple-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:46px;row-gap:46px}
+.skills-simple-item{min-width:0}
+.skills-simple-icon{display:block;width:42px;height:38px;font-size:32px;line-height:38px;color:var(--text-strong);font-weight:700;margin-bottom:8px}
+.skills-code-icon{font-family:monospace;font-size:24px;letter-spacing:-.13em}
+.skills-simple-item h3{font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.045em;color:var(--text-strong);margin:0 0 10px}
+.skills-simple-item p{font-size:14px;line-height:1.8;color:var(--text-muted);margin:0 0 4px;word-break:keep-all;overflow-wrap:break-word}
+.skills-subheading{font-size:23px;letter-spacing:-.045em;color:var(--text-strong);margin:65px 0 24px;font-weight:800}
+.skills-tools-grid .skills-simple-item{min-height:110px}
+@media(max-width:800px){.skills-simple-grid{column-gap:23px}.skills-simple-item p{font-size:13px}.skills-simple-item h3{font-size:18px}}
+@media(max-width:600px){.skills-simple-grid{grid-template-columns:1fr;row-gap:28px}.skills-simple-item{padding-bottom:24px;border-bottom:1px solid var(--border)}.skills-simple-item:last-child{border-bottom:0}.skills-subheading{margin-top:43px}.skills-simple-icon{font-size:28px}}
