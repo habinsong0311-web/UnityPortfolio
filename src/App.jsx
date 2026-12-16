@@ -88,57 +88,49 @@ function ProjectCard({ project, onOpen }) {
       </article>
     );
   }
+  const isDragon = project.theme === 'dragon';
+  const genre = isDragon ? '3D 백뷰 협동 보스 레이드' : '2D 턴제 전략 카드 게임';
+  const tags = isDragon
+    ? ['Behavior Graph', 'Photon PUN', 'RPC', '공격 패턴', '피격 판정']
+    : ['ScriptableObject', 'Dictionary', '점수 기반 AI', 'C# 이벤트', 'JSON 저장'];
+  const focus = isDragon
+    ? 'Behavior Graph를 활용해 대상 탐색과 스킬 선택, 공격 실행을 분리했습니다. 멀티플레이 환경에서는 방장이 제단 기믹의 성공·실패를 판정하고 RPC로 결과를 공유해 참가자 간의 일관성을 유지하도록 구현했습니다.'
+    : '적 AI가 행동을 결정할 때마다 공격 후보를 다시 계산하는 구조를 개선했습니다. Dictionary에 공격자와 대상의 조합을 캐싱하고, 유닛 상태가 변경되었을 때 관련 후보만 갱신하도록 설계해 불필요한 반복 계산을 줄였습니다.';
+  const video = info.links.find(link => link.label === '플레이 영상');
   return (
-    <article className={`project-showcase project-showcase-${project.theme}`}>
-      <button
-        type="button"
-        className="project-showcase-image"
-        onClick={() => onOpen(project)}
-        aria-label={`${project.title} 프로젝트 자세히 보기`}
-      >
-        {project.image && (
-          <img
-            src={project.image}
-            loading="lazy"
-            alt={`${project.title} 프로젝트 대표 이미지`}
-            onError={(event) => {
-              const image = event.currentTarget;
-              if (project.fallbackImage && !image.dataset.fallbackUsed) {
-                image.dataset.fallbackUsed = 'true';
-                image.src = project.fallbackImage;
-              } else {
-                image.style.display = 'none';
-              }
-            }}
-          />
-        )}
-        <span className="project-image-index">{project.number} / SELECTED PROJECT</span>
-        <span className="project-image-action" aria-hidden="true">자세히 보기 <span>↗</span></span>
-      </button>
-      <div className="project-showcase-content">
-        <div className="project-showcase-topline">
-          <span className="project-showcase-category">{project.type}</span>
-        </div>
-        <div>
+    <article className="potion-editorial" id={isDragon ? 'p-dragon-slayer' : 'p-card-game'}>
+      <div className="potion-editorial-main">
+        <div className="potion-editorial-copy">
           <h3>{project.title}</h3>
-          <p className="project-showcase-overview">{info.overview}</p>
+          <p className="potion-editorial-intro">{info.overview}</p>
+          <dl className="potion-editorial-facts">
+            <div><dt>장르</dt><dd>{genre}</dd></div>
+            <div><dt>기간</dt><dd>{info.period}</dd></div>
+            <div><dt>인원</dt><dd>{info.people}</dd></div>
+            <div><dt>환경</dt><dd>Unity, C#</dd></div>
+            <div><dt>구현</dt><dd>{info.role}</dd></div>
+          </dl>
+          <div className="project-showcase-tags" aria-label="기술 스택">
+            {tags.map(skill => <span key={skill}>{skill}</span>)}
+          </div>
+          <div className="potion-editorial-actions">
+            {video && <a className="potion-action-primary" href={video.url} target="_blank" rel="noreferrer">시연 영상 <span>›</span></a>}
+            <button type="button" className="potion-action-primary" onClick={() => onOpen(project)}>상세 문서 <span>›</span></button>
+            <a href={project.github} target="_blank" rel="noreferrer">GitHub <span>›</span></a>
+          </div>
         </div>
-        <dl className="project-showcase-facts">
-          <div><dt>기간</dt><dd>{info.period}</dd></div>
-          <div><dt>인원</dt><dd>{info.people}</dd></div>
-          <div><dt>담당</dt><dd>{info.role}</dd></div>
-        </dl>
-        <div className="project-showcase-tags" aria-label="기술 스택">
-          {project.skills.map(skill => <span key={skill}>{skill}</span>)}
-        </div>
-        <div className="project-showcase-actions">
-          <button className="project-showcase-detail" type="button" onClick={() => onOpen(project)}>프로젝트 상세 보기 <span aria-hidden="true">↗</span></button>
-          <a href={project.github} target="_blank" rel="noreferrer" className="project-showcase-repository">GitHub ↗</a>
-        </div>
+        <button type="button" className="potion-editorial-cover" onClick={() => onOpen(project)} aria-label={`${project.title} 상세 보기`}>
+          <img src={project.image} alt={`${project.title} 대표 이미지`} loading="lazy" />
+        </button>
+      </div>
+      <div className="potion-editorial-focus">
+        <h4>개발 초점</h4>
+        <p>{focus}</p>
       </div>
     </article>
   );
 }
+
 
 function App() {
   const [selected, setSelected] = useState(null);
