@@ -315,7 +315,7 @@ function App() {
 
         <section className="section soft-bg" id="experience">
           <div className="wrap">
-            <div className="section-title-row"><div><p className="eyebrow">04 / 경력 및 교육</p><h2>경력 및 교육</h2></div></div>
+            <div className="section-title-row"><div><p className="eyebrow">04 / 이력</p><h2>경력 및 교육</h2></div></div>
             <div className="timeline">
               <div><span>2026.06 — 2026.12</span><strong>AI를 활용한 메타버스 Unity 게임 부트캠프 5기</strong><p>교육 과정 · 2026.12.22 수료 예정</p></div>
               <div><span>2021.03 — 2026.03</span><strong>대한민국 육군</strong><p>중사 · 통신운용반장</p></div>
