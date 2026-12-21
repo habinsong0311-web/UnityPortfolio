@@ -268,6 +268,7 @@ function App() {
                   <div><dt>이메일</dt><dd><a href="mailto:habinsong0311@gmail.com">habinsong0311@gmail.com</a></dd></div>
                   <div><dt>GitHub</dt><dd><a href="https://github.com/habinsong0311-web" target="_blank" rel="noreferrer">github.com/habinsong0311-web ↗</a></dd></div>
                   <div><dt>전화번호</dt><dd><a href="tel:01020557301">010-2055-7301</a></dd></div>
+                  <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@%EC%86%A1%ED%95%98%EB%B9%88-e9h/videos" target="_blank" rel="noreferrer">youtube.com/@송하빈-e9h ↗</a></dd></div>
                 </dl>
               </div>
             </div>

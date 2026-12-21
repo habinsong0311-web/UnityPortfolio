@@ -586,7 +586,12 @@ html,body{background:var(--surface);color:var(--text)}
 .hero-intro-inner .hero-project-grid{margin-top:clamp(24px,4vh,38px)}
 @media(min-width:1051px){
   .hero-intro-inner{max-width:none;padding-inline:clamp(24px,2.5vw,48px)}
-  .hero-profile-row{min-height:clamp(320px,45vh,430px)}
+  .hero-profile-row{grid-template-columns:minmax(0,.92fr) minmax(0,1fr);min-height:clamp(320px,45vh,430px)}
+  .hero-profile-details{
+    grid-template-columns:minmax(0,1fr) minmax(0,min(46%,310px));
+    margin-right:max(22px,calc((100vw - 1600px) / 2 - clamp(24px,2.5vw,48px) + 22px));
+  }
+  .hero-profile-photo{max-width:310px}
   .hero-intro-inner .hero-project-grid{width:100%;max-width:1600px;margin-inline:auto}
   .hero-intro-inner .hero-intro-scroll{margin-right:max(0px,calc((100% - 1600px) / 2))}
 }
