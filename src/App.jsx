@@ -131,7 +131,7 @@ function ProjectCard({ project, onOpen }) {
           </div>
           <div className="potion-editorial-actions">
             {video && <a className="potion-action-primary" href={video.url} target="_blank" rel="noreferrer">시연 영상 <span>›</span></a>}
-            {isDragon ? <a className="potion-action-primary" href="./doc.html?p=dragon-slayer#1-개요">상세 문서 <span>›</span></a> : <button type="button" className="potion-action-primary" onClick={() => onOpen(project)}>상세 문서 <span>›</span></button>}
+            <a className="potion-action-primary" href={isDragon ? "./doc.html?p=dragon-slayer#1-개요" : "./doc.html?p=card-game#1-개요"}>상세 문서 <span>›</span></a>
             {project.download && <a href={project.download} target="_blank" rel="noreferrer">게임 다운로드 <span>›</span></a>}
             <a href={project.github} target="_blank" rel="noreferrer">GitHub <span>›</span></a>
           </div>
@@ -153,6 +153,15 @@ function App() {
   const [selected, setSelected] = useState(null);
   const [activeSection, setActiveSection] = useState(() => window.location.hash || '#home');
   const [headerVisible, setHeaderVisible] = useState(false);
+  useEffect(() => {
+    // A direct link from a separate project document should reach its project after React mounts.
+    if (!window.location.hash) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      try { document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView(); } catch {}
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   useEffect(() => {
     const about = document.getElementById('about');
     const hero = document.getElementById('home');
@@ -457,6 +466,7 @@ function App() {
             <div className="tags">{selected.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
             <div className="case-links">
               <a href={selected.github} target="_blank" rel="noreferrer" className="primary-link">GitHub 저장소 ↗</a>
+              {selected.theme === "card" && <a href="./doc.html?p=card-game#1-개요" className="secondary-link">상세 문서 ↗</a>}
               {selected.download && <a href={selected.download} target="_blank" rel="noreferrer" className="secondary-link">게임 다운로드 ↗</a>}
               {projectDetails[selected.title].links.map(item => <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="secondary-link">{item.label} ↗</a>)}
             </div>

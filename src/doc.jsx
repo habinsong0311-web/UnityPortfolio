@@ -2,13 +2,17 @@ import React, {useEffect,useState,useRef} from 'react';
 import {createRoot} from 'react-dom/client';
 import {pomunculusDocument} from './pomunculusDocument.js';
 import {dragonDocument} from './dragonDocument.js';
+import {cardDocument} from './cardDocument.js';
 import './styles.css';
 import './doc.css';
 const potionToc=[['1-개요','1. 게임 소개 및 다운로드'],['2-프로젝트-개요','2. 프로젝트 개요'],['3-구현-내용','3. 구현 내용'],['feature-1','원소 기반 포션 제작 및 조합 기록'],['feature-2','상태 이상 기반 채집·드롭'],['feature-3','인벤토리와 포션 단축 슬롯'],['4-트러블-슈팅','4. 트러블 슈팅 경험']];
 const dragonToc=[['1-개요','1. 게임 소개 및 플레이 영상'],['2-프로젝트-개요','2. 프로젝트 개요'],['3-구현-내용','3. 구현 내용'],['feature-1','드래곤 보스 AI·스킬 선택'],['feature-2','보스 공격 예고 및 피격 판정'],['feature-3','제단 파괴 협동 기믹']];
-const dragon=new URLSearchParams(location.search).get('p')==='dragon-slayer';
-const toc=dragon?dragonToc:potionToc;
-const info=dragon?{title:'Dragon Slayer',anchor:'p-dragon-slayer',video:'https://youtu.be/3C7RIjY-0ko',github:'https://github.com/habinsong0311-web/BossRaid',notion:'https://app.notion.com/p/4326c367da9580db891bd79348175527',html:dragonDocument}:{title:'Pomunculus',anchor:'p-pomunculus',video:'https://www.youtube.com/watch?v=rT9nOordQcU',github:'https://github.com/ShimJitae/Pomunculus',notion:'https://app.notion.com/p/4296c367da9580ba80e9e0fc480d6cf9',html:pomunculusDocument};
+const cardToc=[['1-개요','1. 게임 소개 및 다운로드'],['2-프로젝트-개요','2. 프로젝트 개요'],['3-구현-내용','3. 구현 내용'],['feature-1','덱 편집'],['feature-2','ScriptableObject 기반 카드 데이터 관리'],['feature-3','그리디 점수 기반 적 AI 및 전투 시스템'],['4-트러블-슈팅','4. 트러블 슈팅 경험'],['issue-1','카드·공격 유닛 선택 충돌'],['issue-2','공격 애니메이션 복귀 문제'],['5-구조-및-성능-개선','5. 구조 및 성능 개선'],['feature-4','AI 공격 후보 캐싱']];
+const project=new URLSearchParams(location.search).get('p');
+const dragon=project==='dragon-slayer';
+const card=project==='card-game';
+const toc=card?cardToc:dragon?dragonToc:potionToc;
+const info=card?{title:'Card Game',anchor:'p-card-game',video:'https://youtu.be/g-NATDEZr48',github:'https://github.com/habinsong0311-web/CardGame',notion:'https://app.notion.com/p/3d46c367da958037b338f84ad95a4129',download:'https://drive.google.com/drive/folders/1YolCB92gx3R5p1wWZm0oGRJJWkdEA9Ya?hl=ko',html:cardDocument}:dragon?{title:'Dragon Slayer',anchor:'p-dragon-slayer',video:'https://youtu.be/3C7RIjY-0ko',github:'https://github.com/habinsong0311-web/BossRaid',notion:'https://app.notion.com/p/4326c367da9580db891bd79348175527',html:dragonDocument}:{title:'Pomunculus',anchor:'p-pomunculus',video:'https://www.youtube.com/watch?v=rT9nOordQcU',github:'https://github.com/ShimJitae/Pomunculus',notion:'https://app.notion.com/p/4296c367da9580ba80e9e0fc480d6cf9',html:pomunculusDocument};
 document.title=info.title+' | 기술 문서';
 function Doc(){
  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{return 'dark'}});
@@ -21,8 +25,8 @@ function Doc(){
    jump();sync();window.addEventListener('scroll',sync,{passive:true});window.addEventListener('hashchange',jump);
    return()=>{window.removeEventListener('scroll',sync);window.removeEventListener('hashchange',jump)};
  },[]);
- return <><header className="site-header doc-header"><a className="brand" href={"./#"+info.anchor}>송하빈</a><div className="doc-header-actions"><a href={"./#"+info.anchor}>← 포트폴리오</a><button className="theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button">{theme==='dark'?'☀ 라이트 모드':'☾ 다크 모드'}</button></div></header>
- <main className="doc-wrap"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p><div className="potion-editorial-actions"><a href={info.video} target="_blank" rel="noreferrer">시연 영상 ↗</a><a href={info.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={info.notion} target="_blank" rel="noreferrer">Notion 원문 ↗</a></div></div>
- <div className="doc-layout"><aside className="doc-sidebar"><p>목차</p><nav aria-label="기술 문서 목차">{toc.map(([id,label])=><a key={id} href={'#'+id} className={(id.startsWith('feature')?'sub ':'')+(active===id?'active':'')} aria-current={active===id?'location':undefined}>{label}</a>)}</nav></aside><article ref={body} className="doc-article" dangerouslySetInnerHTML={{__html:info.html}}/></div><footer className="doc-footer"><a href={"./#"+info.anchor}>← 프로젝트로 돌아가기</a><a href="#1-개요">맨 위로 ↑</a></footer></main></>;
+ return <><header className="site-header doc-header site-header-visible"><a className="brand" href={"./#"+info.anchor}>송하빈</a><div className="doc-header-actions"><a href={"./#"+info.anchor}>← 포트폴리오</a><button className="theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button">{theme==='dark'?'☀ 라이트 모드':'☾ 다크 모드'}</button></div></header>
+ <main className="doc-wrap"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p><div className="potion-editorial-actions"><a href={info.video} target="_blank" rel="noreferrer">시연 영상 ↗</a>{info.download && <a href={info.download} target="_blank" rel="noreferrer">게임 다운로드 ↗</a>}<a href={info.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={info.notion} target="_blank" rel="noreferrer">Notion 원문 ↗</a></div></div>
+ <div className="doc-layout"><aside className="doc-sidebar"><p>목차</p><nav aria-label="기술 문서 목차">{toc.map(([id,label])=><a key={id} href={'#'+id} className={((id.startsWith('feature')||id.startsWith('issue'))?'sub ':'')+(active===id?'active':'')} aria-current={active===id?'location':undefined}>{label}</a>)}</nav></aside><article ref={body} className="doc-article" dangerouslySetInnerHTML={{__html:info.html}}/></div><footer className="doc-footer"><a href={"./#"+info.anchor}>← 프로젝트로 돌아가기</a><a href="#1-개요">맨 위로 ↑</a></footer></main></>;
 }
 createRoot(document.getElementById('root')).render(<Doc/>);
