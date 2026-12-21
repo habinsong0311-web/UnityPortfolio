@@ -390,16 +390,12 @@ function App() {
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">⑂</span>
               <h3>Git · GitHub</h3>
-              <SkillProjectLink project="Pomunculus">기업 협약 팀 프로젝트 소스 관리</SkillProjectLink>
-              <SkillProjectLink project="Dragon Slayer">협동 보스 레이드 팀 협업</SkillProjectLink>
-              <SkillProjectLink project="Card Game">개인 프로젝트 소스 관리</SkillProjectLink>
+              <p>프로젝트 소스 관리 및 팀 협업</p>
             </article>
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">▣</span>
               <h3>Notion</h3>
-              <SkillProjectLink project="Pomunculus">포션 제작·채집 시스템 기술 문서</SkillProjectLink>
-              <SkillProjectLink project="Dragon Slayer">보스 AI·협동 기믹 기술 문서</SkillProjectLink>
-              <SkillProjectLink project="Card Game">적 AI·전투 시스템 기술 문서</SkillProjectLink>
+              <p>기획 및 기술 문서 정리</p>
             </article>
           </div>
         </section>
