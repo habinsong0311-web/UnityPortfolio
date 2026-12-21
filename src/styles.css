@@ -464,3 +464,42 @@ html,body{background:var(--surface);color:var(--text)}
 .potion-editorial-focus h4{font-size:14px;color:#6c9cff;margin:0 0 8px;font-weight:800}
 .potion-editorial-focus p{font-size:14px;line-height:1.9;color:var(--text-muted);margin:0;word-break:keep-all}
 @media(max-width:850px){.potion-editorial-main{grid-template-columns:1fr;gap:24px}.potion-editorial-cover{max-width:700px}.potion-editorial-focus{margin-top:20px}}
+
+
+/* Landing showcase; the navigation enters with the introduction and stays sticky. */
+.hero-intro{min-height:100svh;justify-content:center;padding:0;position:relative}
+.hero-intro-inner{max-width:1480px;padding:clamp(76px,10vh,126px) clamp(22px,4vw,64px) 28px}
+.hero-intro-content{max-width:none}
+.hero-portfolio-label{margin-bottom:12px}
+.hero-name-line h1{font-size:clamp(70px,8vw,116px);letter-spacing:-.075em}
+.hero-name-line>span{font-size:clamp(13px,1.25vw,18px)}
+.hero-intro-role{margin:15px 0 22px;font-size:clamp(18px,1.8vw,26px)}
+.hero-theme-actions{position:absolute;top:20px;right:clamp(22px,4vw,64px);z-index:2}
+.hero-theme-actions .theme-label{display:inline}
+.hero-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px);margin-top:clamp(24px,4vh,48px)}
+.hero-project-card{display:block;min-width:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface-soft);transition:border-color .2s,transform .2s}
+.hero-project-card:hover,.hero-project-card:focus-visible{border-color:#4b89f4;transform:translateY(-4px)}
+.hero-project-image{aspect-ratio:16/9;background:var(--surface);overflow:hidden}
+.hero-project-image img{width:100%;height:100%;display:block;object-fit:contain}
+.hero-project-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;color:var(--text-strong)}
+.hero-project-caption strong{font-size:clamp(14px,1.4vw,19px);font-weight:700}
+.hero-project-caption span{font-size:18px;color:#6c9cff}
+.hero-intro-scroll{position:static;width:max-content;margin:24px 0 0 auto;font-size:12px;letter-spacing:0}
+.potion-editorial{scroll-margin-top:112px}
+@media(max-width:800px){
+  .hero-intro-inner{padding-top:85px;padding-bottom:25px}
+  .hero-project-grid{gap:10px}
+  .hero-project-caption{padding:10px}
+}
+@media(max-width:600px){
+  .hero-name-line h1{font-size:clamp(66px,16vw,92px)}
+  .hero-intro-role{font-size:18px;word-break:keep-all}
+  .hero-project-grid{grid-template-columns:1fr;gap:14px}
+  .hero-project-caption{padding:12px 15px}
+  .hero-intro-scroll{margin-top:22px}
+  .section{scroll-margin-top:105px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-project-card{transition:none}
+  .hero-project-card:hover,.hero-project-card:focus-visible{transform:none}
+}

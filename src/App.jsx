@@ -189,10 +189,9 @@ function App() {
   }, [selected]);
   return (
     <>
-      <header className="site-header">
-        <a href="#home" className="brand">송하빈</a>
-        <nav aria-label="주 메뉴">{nav.map(([label, href]) => <a href={href} key={href} className={activeSection === href ? "active" : undefined} aria-current={activeSection === href ? "location" : undefined}>{label}</a>)}</nav>
-        <div className="header-actions">
+      <main>
+        <section className="hero hero-intro" id="home">
+          <div className="hero-theme-actions">
           <button
             type="button"
             className="theme-toggle"
@@ -204,11 +203,7 @@ function App() {
             <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
             <span className="theme-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
-        </div>
-      </header>
-
-      <main>
-        <section className="hero hero-intro" id="home">
+          </div>
           <div className="wrap hero-intro-inner">
             <div className="hero-intro-content">
               <p className="hero-portfolio-label">PORTFOLIO</p>
@@ -222,9 +217,37 @@ function App() {
                 <a href="mailto:habinsong0311@gmail.com" className="hero-email-link">이메일</a>
               </div>
             </div>
-            <a className="hero-intro-scroll" href="#about" aria-label="소개 섹션으로 이동">SCROLL DOWN <span aria-hidden="true">↓</span></a>
+            <div className="hero-project-grid" aria-label="대표 프로젝트 바로가기">
+              {projects.map(project => (
+                <a className="hero-project-card" key={project.title} href={project.theme === 'potion' ? '#p-pomunculus' : project.theme === 'dragon' ? '#p-dragon-slayer' : '#p-card-game'}>
+                  <div className="hero-project-image">
+                    <img src={project.image} alt={`${project.title} 대표 이미지`} onError={project.fallbackImage ? event => { if (event.currentTarget.getAttribute('src') !== project.fallbackImage) event.currentTarget.src = project.fallbackImage; } : undefined} />
+                  </div>
+                  <div className="hero-project-caption"><strong>{project.title}</strong><span aria-hidden="true">↘</span></div>
+                </a>
+              ))}
+            </div>
+            <a className="hero-intro-scroll" href="#about" aria-label="소개 섹션으로 이동">자기소개 <span aria-hidden="true">↓</span></a>
           </div>
         </section>
+
+        <header className="site-header">
+          <a href="#home" className="brand">송하빈</a>
+          <nav aria-label="주 메뉴">{nav.map(([label, href]) => <a href={href} key={href} className={activeSection === href ? "active" : undefined} aria-current={activeSection === href ? "location" : undefined}>{label}</a>)}</nav>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
+              aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+              title={theme === 'dark' ? '라이트 모드' : '다크 모드'}
+              aria-pressed={theme === 'dark'}
+            >
+              <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+              <span className="theme-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+        </header>
 
         <section className="section about-spotlight" id="about">
           <div className="wrap about-spotlight-inner">
