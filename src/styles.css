@@ -550,15 +550,17 @@ html,body{background:var(--surface);color:var(--text)}
 .hero-profile-row .hero-intro-role{word-break:keep-all}
 .hero-profile-details{
   display:grid;
-  grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,min(46%,292px));
   align-items:end;
   gap:clamp(12px,1.6vw,24px);
   min-width:0;
 }
-.hero-profile-photo{
+ .hero-profile-photo{
   display:block;
+  grid-column:2;
+  grid-row:1;
   width:100%;
-  max-width:248px;
+  max-width:292px;
   height:auto;
   aspect-ratio:3/4;
   object-fit:contain;
@@ -566,7 +568,9 @@ html,body{background:var(--surface);color:var(--text)}
   border-radius:8px;
   background:var(--surface-soft);
 }
-.hero-contact-details{
+ .hero-contact-details{
+  grid-column:1;
+  grid-row:1;
   min-width:0;
   margin:0;
   padding:6px 17px;
@@ -589,12 +593,12 @@ html,body{background:var(--surface);color:var(--text)}
 @media(max-width:1050px){
   .hero-profile-row{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0}
   .hero-profile-row .hero-intro-content{padding-top:18px}
-  .hero-profile-details{grid-template-columns:150px minmax(0,1fr);max-width:580px;align-items:center}
-  .hero-profile-photo{max-width:150px}
+   .hero-profile-details{grid-template-columns:minmax(0,1fr) 170px;max-width:580px;align-items:center}
+   .hero-profile-photo{max-width:170px}
   .hero-intro-inner .hero-project-grid{margin-top:32px}
 }
 @media(max-width:420px){
-  .hero-profile-details{grid-template-columns:102px minmax(0,1fr);gap:12px}
+   .hero-profile-details{grid-template-columns:minmax(0,1fr) 120px;gap:12px}
   .hero-contact-details{padding:3px 10px}
   .hero-contact-details>div{padding:7px 0}
   .hero-contact-details dd{font-size:11px}
