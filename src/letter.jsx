@@ -48,9 +48,13 @@ function Letter() {
           <span className="doc-breadcrumb-separator" aria-hidden="true">›</span>
           <strong>자기소개서</strong>
         </div>
+        <div className="letter-header-tools">
+          <button type="button" className="theme-toggle" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}>{theme === 'dark' ? '라이트 모드' : '다크 모드'}</button>
+          <a className="doc-resource-link letter-pdf-download" href={`${import.meta.env.BASE_URL}downloads/Song_Habin_Self_Introduction.pdf`} download="송하빈_자기소개서.pdf">PDF로 저장</a>
+        </div>
         <div className="doc-header-actions">
           {letterSections.map(s => <a key={s.id} href={`#${s.id}`} className={`doc-resource-link${active === s.id ? ' doc-resource-primary' : ''}`} aria-current={active === s.id ? 'location' : undefined}>{s.title}</a>)}
-          <button type="button" className="theme-toggle" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}>{theme === 'dark' ? '☀ 라이트 모드' : '☾ 다크 모드'}</button>
+
         </div>
       </header>
       <main className="letter-page">

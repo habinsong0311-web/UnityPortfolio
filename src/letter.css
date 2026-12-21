@@ -28,3 +28,8 @@
 /* The cover letter uses the same sticky breadcrumb and compact action buttons as project documents. */
 .letter-header .doc-header-actions{gap:8px}
 @media(max-width:560px){.letter-header .doc-header-actions{gap:6px}}
+
+/* Personal statement download controls sit beside the left breadcrumb. */
+.letter-header .letter-header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.letter-header .letter-header-tools .theme-toggle,.letter-header .letter-pdf-download{background:transparent;min-height:36px}
+@media(max-width:560px){.letter-header .letter-header-tools{margin-left:auto;gap:6px}.letter-header .letter-header-tools .theme-toggle,.letter-header .letter-pdf-download{min-height:32px}}
