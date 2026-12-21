@@ -5,3 +5,5 @@
 /* Technical document navigation stays visible independently of the landing page header. */
 .site-header.doc-header{position:sticky;top:0;inset:0 0 auto;transform:none;opacity:1;visibility:visible;pointer-events:auto}
 .doc-figure figcaption{margin-top:8px;font-size:13px}
+
+.doc-article h4.doc-media-heading{color:var(--text-strong)}
