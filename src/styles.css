@@ -581,8 +581,10 @@ html,body{background:var(--surface);color:var(--text)}
 .hero-contact-details a:hover{color:#4b89f4;text-decoration:underline}
 .hero-intro-inner .hero-project-grid{margin-top:clamp(24px,4vh,38px)}
 @media(min-width:1051px){
-  .hero-intro-inner .hero-project-grid{width:100%;max-width:1352px}
-  .hero-intro-inner .hero-intro-scroll{margin-right:max(0px,calc(100% - 1352px))}
+  .hero-intro-inner{max-width:none;padding-inline:clamp(24px,2.5vw,48px)}
+  .hero-profile-row{min-height:clamp(320px,45vh,430px)}
+  .hero-intro-inner .hero-project-grid{width:100%;max-width:1600px;margin-inline:auto}
+  .hero-intro-inner .hero-intro-scroll{margin-right:max(0px,calc((100% - 1600px) / 2))}
 }
 @media(max-width:1050px){
   .hero-profile-row{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0}
