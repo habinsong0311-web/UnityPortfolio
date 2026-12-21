@@ -51,6 +51,22 @@ const nav = [
   ['경력', '#experience'],
 ];
 
+function SkillProjectLink({ project, children }) {
+  const targets = {
+    'Pomunculus': '#p-pomunculus',
+    'Dragon Slayer': '#p-dragon-slayer',
+    'Card Game': '#p-card-game',
+  };
+  return (
+    <p className="skill-project-row">
+      <a className="skill-project-link" href={targets[project]}>
+        <span>{children}</span>
+        <span className="skill-project-name">{project} <span aria-hidden="true">↗</span></span>
+      </a>
+    </p>
+  );
+}
+
 function ProjectCard({ project, onOpen }) {
   const info = projectDetails[project.title];
   if (project.theme === 'potion') {
@@ -327,23 +343,24 @@ function App() {
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">◈</span>
               <h3>Unity</h3>
-              <p>2D 턴제 카드 게임과 3D 협동 보스 레이드 제작</p>
-              <p>Behavior Graph로 보스 AI 및 공격 패턴 구현</p>
-              <p>UI, 애니메이션, 피격 판정 시스템 개발</p>
+              <SkillProjectLink project="Card Game">2D 턴제 카드 게임의 전투 시스템 구현</SkillProjectLink>
+              <SkillProjectLink project="Dragon Slayer">Behavior Graph로 보스 AI 및 공격 패턴 구현</SkillProjectLink>
+              <SkillProjectLink project="Pomunculus">인벤토리 UI 및 포션 단축 슬롯 구현</SkillProjectLink>
             </article>
             <article className="skills-simple-item">
               <span className="skills-simple-icon skills-code-icon" aria-hidden="true">&lt;/&gt;</span>
               <h3>C#</h3>
-              <p>전장 상황을 평가하는 점수 기반 적 AI 구현</p>
-              <p>Dictionary 캐싱으로 공격 후보 반복 계산 감소</p>
-              <p>이벤트를 활용한 상태 변경 감지 및 갱신</p>
+              <SkillProjectLink project="Card Game">전장 상황을 평가하는 점수 기반 적 AI 구현</SkillProjectLink>
+              <SkillProjectLink project="Card Game">Dictionary 캐싱으로 공격 후보 반복 계산 감소</SkillProjectLink>
+              <SkillProjectLink project="Card Game">이벤트를 활용한 상태 변경 감지 및 갱신</SkillProjectLink>
             </article>
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">▤</span>
               <h3>데이터 처리</h3>
-              <p>ScriptableObject로 카드·포션 데이터 관리</p>
-              <p>JSON으로 덱 정보 저장 및 불러오기</p>
-              <p>재료 ID 정렬로 포션 조합 중복 기록 방지</p>
+              <SkillProjectLink project="Card Game">ScriptableObject로 카드 데이터 관리</SkillProjectLink>
+              <SkillProjectLink project="Pomunculus">ScriptableObject로 포션 데이터 관리</SkillProjectLink>
+              <SkillProjectLink project="Card Game">JSON으로 덱 정보 저장 및 불러오기</SkillProjectLink>
+              <SkillProjectLink project="Pomunculus">재료 ID 정렬로 포션 조합 중복 기록 방지</SkillProjectLink>
             </article>
           </div>
 
@@ -352,8 +369,8 @@ function App() {
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">⌁</span>
               <h3>Photon PUN</h3>
-              <p>협동 보스 레이드 멀티플레이 구현</p>
-              <p>RPC와 네트워크 시간을 이용한 제단 기믹 동기화</p>
+              <SkillProjectLink project="Dragon Slayer">협동 보스 레이드 멀티플레이 구현</SkillProjectLink>
+              <SkillProjectLink project="Dragon Slayer">RPC와 네트워크 시간을 이용한 제단 기믹 동기화</SkillProjectLink>
             </article>
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">◇</span>
@@ -363,8 +380,8 @@ function App() {
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">⌇</span>
               <h3>DOTween</h3>
-              <p>카드 공격 이동과 피격 애니메이션 구현</p>
-              <p>동시 애니메이션 충돌 문제 수정</p>
+              <SkillProjectLink project="Card Game">카드 공격 이동과 피격 애니메이션 구현</SkillProjectLink>
+              <SkillProjectLink project="Card Game">동시 애니메이션 충돌 문제 수정</SkillProjectLink>
             </article>
           </div>
 
@@ -373,12 +390,16 @@ function App() {
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">⑂</span>
               <h3>Git · GitHub</h3>
-              <p>프로젝트 소스 관리 및 팀 협업</p>
+              <SkillProjectLink project="Pomunculus">기업 협약 팀 프로젝트 소스 관리</SkillProjectLink>
+              <SkillProjectLink project="Dragon Slayer">협동 보스 레이드 팀 협업</SkillProjectLink>
+              <SkillProjectLink project="Card Game">개인 프로젝트 소스 관리</SkillProjectLink>
             </article>
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">▣</span>
               <h3>Notion</h3>
-              <p>기획 및 기술 문서 정리</p>
+              <SkillProjectLink project="Pomunculus">포션 제작·채집 시스템 기술 문서</SkillProjectLink>
+              <SkillProjectLink project="Dragon Slayer">보스 AI·협동 기믹 기술 문서</SkillProjectLink>
+              <SkillProjectLink project="Card Game">적 AI·전투 시스템 기술 문서</SkillProjectLink>
             </article>
           </div>
         </section>
