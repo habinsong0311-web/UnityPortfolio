@@ -48,7 +48,6 @@ const nav = [
   ['기술 스택', '#skills'],
   ['프로젝트', '#projects'],
   ['경력', '#experience'],
-  ['연락처', '#contact'],
 ];
 
 function ProjectCard({ project, onOpen }) {
@@ -164,7 +163,7 @@ function App() {
     };
   }, []);
   useEffect(() => {
-    const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact']
+    const sections = ['home', 'about', 'skills', 'projects', 'experience']
       .map(id => document.getElementById(id))
       .filter(Boolean);
     const header = document.querySelector('.site-header');
@@ -403,11 +402,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section wrap" id="contact">
-          <p className="eyebrow">05 / CONTACT</p>
-          <h2 className="contact-heading">함께 더 나은<br />게임을 만들고 싶습니다<span className="accent">.</span></h2>
-          <div className="contact-links"><a href="mailto:habinsong0311@gmail.com">Email ↗</a><a href="https://github.com/habinsong0311-web" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-        </section>
+
       </main>
 
       <footer className="footer wrap"><span>© 2026 HABIN SONG</span><a href="#home">BACK TO TOP ↑</a></footer>
