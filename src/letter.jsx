@@ -14,24 +14,15 @@ function Letter() {
     return 'dark';
   });
   const header = useRef(null);
-  const [active, setActive] = useState(letterSections[0].id);
   useEffect(() => {
-    const sync = () => {
-      const line = (header.current?.offsetHeight || 70) + 65;
-      const current = letterSections.filter(s => document.getElementById(s.id)?.getBoundingClientRect().top <= line);
-      setActive(current.at(-1)?.id || letterSections[0].id);
-    };
     const measure = () => {
       document.documentElement.style.setProperty('--letter-header-height', `${header.current?.offsetHeight || 70}px`);
-      sync();
     };
     const resize = new ResizeObserver(measure);
     if (header.current) resize.observe(header.current);
     measure();
-    window.addEventListener('scroll', sync, { passive: true });
     return () => {
       resize.disconnect();
-      window.removeEventListener('scroll', sync);
       document.documentElement.style.removeProperty('--letter-header-height');
     };
   }, []);
@@ -51,10 +42,6 @@ function Letter() {
         <div className="letter-header-tools">
           <button type="button" className="theme-toggle" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}>{theme === 'dark' ? '라이트 모드' : '다크 모드'}</button>
           <a className="doc-resource-link letter-pdf-download" href={`${import.meta.env.BASE_URL}downloads/Song_Habin_Self_Introduction.pdf`} download="송하빈_자기소개서.pdf">PDF로 저장</a>
-        </div>
-        <div className="doc-header-actions">
-          {letterSections.map(s => <a key={s.id} href={`#${s.id}`} className={`doc-resource-link${active === s.id ? ' doc-resource-primary' : ''}`} aria-current={active === s.id ? 'location' : undefined}>{s.title}</a>)}
-
         </div>
       </header>
       <main className="letter-page">

@@ -25,11 +25,7 @@
 @media(max-width:950px){.letter-body{grid-template-columns:1fr;gap:30px}.letter-sidebar{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}.letter-sidebar>p,.letter-sidebar .letter-back{display:none}.letter-sidebar a{border-left:0;border-bottom:1px solid var(--border)}.letter-header nav{gap:14px}}
 @media(max-width:680px){.letter-header nav{gap:12px}.letter-header nav a:nth-child(n+3){display:none}.letter-hero{padding-top:76px;padding-bottom:66px}.letter-body{padding-top:48px;padding-bottom:65px}.letter-article{padding-bottom:50px;margin-bottom:55px}.letter-paragraphs p{font-size:15px;line-height:1.95}.letter-hero>p{font-size:15px}}
 
-/* The cover letter uses the same sticky breadcrumb and compact action buttons as project documents. */
-.letter-header .doc-header-actions{gap:8px}
-@media(max-width:560px){.letter-header .doc-header-actions{gap:6px}}
-
-/* Personal statement download controls sit beside the left breadcrumb. */
-.letter-header .letter-header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+/* Personal statement download controls replace the top-right section menu. */
+.letter-header .letter-header-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0;margin-left:auto}
 .letter-header .letter-header-tools .theme-toggle,.letter-header .letter-pdf-download{background:transparent;min-height:36px}
 @media(max-width:560px){.letter-header .letter-header-tools{margin-left:auto;gap:6px}.letter-header .letter-header-tools .theme-toggle,.letter-header .letter-pdf-download{min-height:32px}}
