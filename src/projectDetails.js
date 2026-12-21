@@ -1,6 +1,6 @@
 // Project summaries based on the author's Notion technical documentation.
 export const projectDetails = {
-  'PomunCulus': {
+  'Pomunculus': {
     period: '2026.11.02 – 2026.12.08',
     people: '5명 · 기업 협약 팀 프로젝트',
     role: '포션 제작·조합 기록, 상태 이상 기반 채집·드롭, 인벤토리·포션 단축 슬롯',

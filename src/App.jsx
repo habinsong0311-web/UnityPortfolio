@@ -4,7 +4,7 @@ import { projectDetails } from './projectDetails.js';
 const projects = [
   {
     number: '01',
-    title: 'PomunCulus',
+    title: 'Pomunculus',
     type: 'TEAM PROJECT · 3D ACTION SURVIVAL',
     detail: '원소 기반 포션 제작과 상태 이상 기반 채집 시스템을 구현한 액션 생존 게임입니다.',
     skills: ['Unity', 'C#', 'ScriptableObject'],
@@ -122,7 +122,7 @@ function ProjectCard({ project, onOpen }) {
             <div><dt>장르</dt><dd>{genre}</dd></div>
             <div><dt>기간</dt><dd>{info.period}</dd></div>
             <div><dt>인원</dt><dd>{info.people}</dd></div>
-            <div><dt>환경</dt><dd>{isDragon ? 'Unity 6000.3.6f1, C#' : 'Unity, C#'}</dd></div>
+            <div><dt>환경</dt><dd>Unity 6000.3.6f1, C#</dd></div>
             <div><dt>구현</dt><dd>{info.role}</dd></div>
           </dl>
           <div className="project-showcase-tags" aria-label="기술 스택">
@@ -331,7 +331,7 @@ function App() {
 
         <section className="section about-spotlight" id="about">
           <div className="wrap about-spotlight-inner">
-            <p className="about-label">01 / ABOUT ME</p>
+            <p className="about-label">01 / 자기소개</p>
             <h2>자기소개</h2>
             <div className="about-summary">
               <p>Unity와 C#을 기반으로 개인 및 팀 프로젝트를 개발하며, 게임 시스템의 흐름과 구조를 고민해 왔습니다. 기능을 구현하는 것에 그치지 않고, 문제의 원인을 파악해 개선하는 과정을 중요하게 생각합니다.</p>
@@ -343,7 +343,7 @@ function App() {
 
         <section className="section wrap skills-simple-section" id="skills">
           <div className="skills-simple-header">
-            <p className="eyebrow">02 / TECH STACK</p>
+            <p className="eyebrow">02 / 기술 스택</p>
             <h2>기술 스택</h2>
           </div>
 
@@ -410,7 +410,7 @@ function App() {
 
         <section className="section wrap project-section project-showcase-section" id="projects">
           <div className="project-showcase-section-title">
-            <p className="eyebrow">03 / SELECTED WORK</p>
+            <p className="eyebrow">03 / 프로젝트</p>
             <h2>프로젝트</h2>
             <p>개발한 게임과 직접 담당한 시스템을 소개합니다. 프로젝트를 선택하면 구현 과정과 문제 해결 경험을 볼 수 있습니다.</p>
           </div>
@@ -419,9 +419,9 @@ function App() {
 
         <section className="section soft-bg" id="experience">
           <div className="wrap">
-            <div className="section-title-row"><div><p className="eyebrow">04 / 이력</p><h2>경력 및 교육</h2></div></div>
+            <div className="section-title-row"><div><p className="eyebrow">04 / 경력 및 교육</p><h2>경력 및 교육</h2></div></div>
             <div className="timeline">
-              <div><span>2026.06 — 2026.12</span><strong>AI를 활용한 메타버스 Unity 게임 부트캠프 5기</strong><p>교육 과정 · 2026.12.22 수료 예정</p></div>
+              <div><span>2026.06 — 2026.12</span><strong>AI를 활용한 메타버스 Unity 게임 부트캠프 5기</strong><p>교육 과정 · 2026.12.22 수료</p></div>
               <div><span>2021.03 — 2026.03</span><strong>대한민국 육군</strong><p>중사 · 통신운용반장</p></div>
               <div><span>2019.01 — 2019.10</span><strong>블루엔이(주)</strong><p>사원 · 치국관리</p></div>
               <div><span>2016.03 — 2019.01</span><strong>서울인공지능고등학교</strong><p>구 송파공업고등학교</p></div>

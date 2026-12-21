@@ -14,7 +14,7 @@ const dragon=project==='dragon-slayer';
 const card=project==='card-game';
 const toc=card?cardToc:dragon?dragonToc:potionToc;
 const info=card?{title:'Card Game',anchor:'p-card-game',video:'https://youtu.be/g-NATDEZr48',github:'https://github.com/habinsong0311-web/CardGame',notion:'https://app.notion.com/p/3d46c367da958037b338f84ad95a4129',download:'https://drive.google.com/drive/folders/1YolCB92gx3R5p1wWZm0oGRJJWkdEA9Ya?hl=ko',html:cardDocument}:dragon?{title:'Dragon Slayer',anchor:'p-dragon-slayer',video:'https://youtu.be/3C7RIjY-0ko',github:'https://github.com/habinsong0311-web/BossRaid',notion:'https://app.notion.com/p/4326c367da9580db891bd79348175527',html:dragonDocument}:{title:'Pomunculus',anchor:'p-pomunculus',video:'https://www.youtube.com/watch?v=rT9nOordQcU',github:'https://github.com/ShimJitae/Pomunculus',notion:'https://app.notion.com/p/4296c367da9580ba80e9e0fc480d6cf9',download:'https://devel-rocket.itch.io/pomunculus',html:pomunculusDocument};
-const projectMeta=projectDetails[card?'Card Game':dragon?'Dragon Slayer':'PomunCulus'];
+const projectMeta=projectDetails[card?'Card Game':dragon?'Dragon Slayer':'Pomunculus'];
 const facts=[
  ['장르',card?'2D 턴제 전략 카드 게임':dragon?'3D 백뷰 협동 보스 레이드':'3D 미드코어 액션 생존'],
  ['기간',projectMeta.period],
@@ -69,7 +69,7 @@ function Doc(){
      <button className="theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button" aria-label={theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환'}>{theme==='dark'?'☀ 라이트 모드':'☾ 다크 모드'}</button>
    </div>
  </header>
- <main id="doc-top" className="doc-wrap doc-wrap-with-summary"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p></div>
+ <main id="doc-top" className="doc-wrap doc-wrap-with-summary"><div className="doc-title"><p className="eyebrow">프로젝트 기술 문서</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p></div>
  <div className="doc-layout"><aside className="doc-sidebar"><p>목차</p><nav aria-label="기술 문서 목차">{toc.map(([id,label])=><a key={id} href={'#'+id} className={((id.startsWith('feature')||id.startsWith('issue'))?'sub ':'')+(active===id?'active':'')} aria-current={active===id?'location':undefined}>{label}</a>)}</nav></aside><article ref={body} className="doc-article" dangerouslySetInnerHTML={{__html:info.html}}/><ProjectSummary/></div><footer className="doc-footer"><a href={"./#"+info.anchor}>← 프로젝트로 돌아가기</a><a href="#1-개요">맨 위로 ↑</a></footer></main></>;
 }
 createRoot(document.getElementById('root')).render(<Doc/>);

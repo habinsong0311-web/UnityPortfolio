@@ -46,20 +46,20 @@ function Letter() {
       </header>
       <main className="letter-page">
         <section className="letter-hero wrap">
-          <span className="letter-overline">ABOUT ME / PERSONAL STATEMENT</span>
+          <span className="letter-overline">개발자 소개</span>
           <h1>자기소개서</h1>
           <p>문제의 원인을 분석하고 개선하는 Unity 클라이언트 개발자 송하빈입니다.</p>
         </section>
         <div className="letter-body wrap">
           <aside className="letter-sidebar" aria-label="문서 목차">
-            <p>CONTENTS</p>
+            <p>목차</p>
             {letterSections.map((s, i) => <a href={`#${s.id}`} key={s.id}><span>0{i+1}</span>{s.title}</a>)}
             <a className="letter-back" href="./#about">← 포트폴리오 돌아가기</a>
           </aside>
           <div className="letter-articles">
             {letterSections.map((section, i) => (
               <article id={section.id} className="letter-article" key={section.id}>
-                <span className="letter-number">0{i+1} / ABOUT ME</span>
+                <span className="letter-number">0{i+1} / 자기소개서</span>
                 <h2>{section.title}</h2>
                 <div className="letter-paragraphs">{section.paragraphs.map((p, j) => <p key={j}>{p}</p>)}</div>
               </article>
