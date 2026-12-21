@@ -45,9 +45,9 @@ const projects = [
 
 const nav = [
   ['소개', '#about'],
-  ['경력', '#experience'],
   ['기술 스택', '#skills'],
   ['프로젝트', '#projects'],
+  ['경력', '#experience'],
   ['연락처', '#contact'],
 ];
 
