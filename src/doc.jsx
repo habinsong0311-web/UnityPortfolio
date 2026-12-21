@@ -33,17 +33,13 @@ function Doc(){
    <div className="doc-breadcrumb">
      <a href={"./#"+info.anchor}>← 포트폴리오</a>
      <span className="doc-breadcrumb-separator" aria-hidden="true">›</span>
-     <strong>{info.title} - 프로젝트 상세 문서</strong>
+     <strong>{info.title} — 프로젝트 상세 문서</strong>
    </div>
-   <div className="doc-header-actions potion-editorial-actions" aria-label="프로젝트 링크">
-     <a className="potion-action-primary" href={info.video} target="_blank" rel="noreferrer">시연 영상 <span aria-hidden="true">›</span></a>
-     <a className="potion-action-primary" href={info.notion} target="_blank" rel="noreferrer">Notion 원문 <span aria-hidden="true">›</span></a>
-     {info.download && <a href={info.download} target="_blank" rel="noreferrer">게임 다운로드 <span aria-hidden="true">›</span></a>}
-     <a href={info.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">›</span></a>
-     <button className="theme-toggle doc-theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button" aria-label={theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환'} title={theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환'}><span aria-hidden="true">{theme==='dark'?'☀':'☾'}</span><span className="theme-label">{theme==='dark'?'Light':'Dark'}</span></button>
+   <div className="doc-header-actions">
+     <button className="theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button" aria-label={theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환'}>{theme==='dark'?'☀ 라이트 모드':'☾ 다크 모드'}</button>
    </div>
  </header>
- <main className="doc-wrap"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p></div>
+ <main className="doc-wrap"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p><div className="potion-editorial-actions"><a href={info.video} target="_blank" rel="noreferrer">시연 영상 ↗</a>{card && info.download && <a href={info.download} target="_blank" rel="noreferrer">게임 다운로드 ↗</a>}<a href={info.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={info.notion} target="_blank" rel="noreferrer">Notion 원문 ↗</a></div></div>
  <div className="doc-layout"><aside className="doc-sidebar"><p>목차</p><nav aria-label="기술 문서 목차">{toc.map(([id,label])=><a key={id} href={'#'+id} className={((id.startsWith('feature')||id.startsWith('issue'))?'sub ':'')+(active===id?'active':'')} aria-current={active===id?'location':undefined}>{label}</a>)}</nav></aside><article ref={body} className="doc-article" dangerouslySetInnerHTML={{__html:info.html}}/></div><footer className="doc-footer"><a href={"./#"+info.anchor}>← 프로젝트로 돌아가기</a><a href="#1-개요">맨 위로 ↑</a></footer></main></>;
 }
 createRoot(document.getElementById('root')).render(<Doc/>);

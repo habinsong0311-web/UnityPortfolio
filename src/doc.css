@@ -8,14 +8,14 @@
 
 .doc-article h4.doc-media-heading{color:var(--text-strong)}
 
-/* Shared document toolbar with return path, project name and resource buttons. */
+/* Document breadcrumb: return link and current project on the left. */
 .site-header.doc-header{
   height:auto;
-  min-height:62px;
+  min-height:70px;
   padding:10px clamp(18px,3.5vw,64px);
-  gap:16px 24px;
-  justify-content:space-between;
+  gap:12px;
   align-items:center;
+  justify-content:space-between;
   flex-wrap:wrap;
 }
 .doc-breadcrumb{
@@ -31,34 +31,11 @@
 .doc-breadcrumb a:hover{color:var(--text-strong)}
 .doc-breadcrumb-separator{color:var(--text-subtle)}
 .doc-breadcrumb strong{color:var(--text-strong);font-weight:800;word-break:keep-all}
-.doc-header .doc-header-actions{
-  margin:0 0 0 auto;
-  gap:8px;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-}
-.doc-header .doc-header-actions a,.doc-header .doc-header-actions button{
-  min-height:38px;
-  padding:9px 12px;
-  font-size:13px;
-  white-space:nowrap;
-}
-.doc-header .doc-header-actions .doc-theme-toggle{
-  border-radius:999px;
-  padding:7px 12px;
-  margin-left:4px;
-}
-.doc-article h2,.doc-article h3,.doc-article h4{scroll-margin-top:calc(var(--doc-header-height,62px) + 28px)}
-.doc-sidebar{top:calc(var(--doc-header-height,62px) + 28px);max-height:calc(100vh - var(--doc-header-height,62px) - 55px)}
-@media(max-width:1000px){
-  .site-header.doc-header{gap:10px}
-  .doc-header .doc-header-actions{margin-left:0;justify-content:flex-start}
-}
+.doc-header .doc-header-actions{margin-left:auto;flex-shrink:0}
+.doc-article h2,.doc-article h3,.doc-article h4{scroll-margin-top:calc(var(--doc-header-height,70px) + 28px)}
+.doc-sidebar{top:calc(var(--doc-header-height,70px) + 28px);max-height:calc(100vh - var(--doc-header-height,70px) - 55px)}
 @media(max-width:800px){.doc-sidebar{max-height:none}}
 @media(max-width:560px){
-  .site-header.doc-header{padding:11px 15px}
+  .site-header.doc-header{padding:10px 15px}
   .doc-breadcrumb{gap:8px;font-size:12px}
-  .doc-header .doc-header-actions{gap:5px}
-  .doc-header .doc-header-actions a,.doc-header .doc-header-actions button{font-size:11px;min-height:32px;padding:7px 8px;gap:5px}
-  .doc-header .doc-header-actions .doc-theme-toggle{margin-left:0;padding:6px 9px}
 }
