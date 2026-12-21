@@ -238,10 +238,10 @@ html,body{background:var(--surface);color:var(--text)}
 .skills-code-icon{font-family:monospace;font-size:24px;letter-spacing:-.13em}
 .skills-simple-item h3{font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.045em;color:var(--text-strong);margin:0 0 10px}
 .skills-simple-item p{font-size:14px;line-height:1.8;color:var(--text-muted);margin:0 0 4px;word-break:keep-all;overflow-wrap:break-word}
-.skills-subheading{font-size:23px;letter-spacing:-.045em;color:var(--text-strong);margin:65px 0 24px;font-weight:800}
+.skills-subheading{font-size:23px;letter-spacing:-.045em;color:var(--text-strong);margin:14px 0 24px;font-weight:800}
 .skills-tools-grid .skills-simple-item{min-height:110px}
 @media(max-width:800px){.skills-simple-grid{column-gap:23px}.skills-simple-item p{font-size:13px}.skills-simple-item h3{font-size:18px}}
-@media(max-width:600px){.skills-simple-grid{grid-template-columns:1fr;row-gap:28px}.skills-simple-item{padding-bottom:24px;border-bottom:1px solid var(--border)}.skills-simple-item:last-child{border-bottom:0}.skills-subheading{margin-top:43px}.skills-simple-icon{font-size:28px}}
+@media(max-width:600px){.skills-simple-grid{grid-template-columns:1fr;row-gap:28px}.skills-simple-item{padding-bottom:24px;border-bottom:1px solid var(--border)}.skills-simple-item:last-child{border-bottom:0;padding-bottom:0}.skills-subheading{margin-top:18px}.skills-simple-icon{font-size:28px}}
 
 /* Keep the theme toggle at the far right after removing the contact link. */
 .site-header .header-actions{margin-left:auto}
@@ -677,3 +677,6 @@ main>#projects{
 }
 :root[data-theme="dark"] .skill-project-name{color:#86aaff}
 .skill-project-link:focus-visible{outline:2px solid #4b89f4}
+
+/* Tighten only the space after each technology group; preserve evidence-row spacing. */
+.skills-simple-item .skill-project-row:last-child,.skills-simple-item p:last-child{margin-bottom:0}
