@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {pomunculusDocument} from './pomunculusDocument.js';
 import {dragonDocument} from './dragonDocument.js';
 import {cardDocument} from './cardDocument.js';
+import {projectDetails} from './projectDetails.js';
 import './styles.css';
 import './doc.css';
 const potionToc=[['1-개요','1. 게임 소개 및 다운로드'],['2-프로젝트-개요','2. 프로젝트 개요'],['3-구현-내용','3. 구현 내용'],['feature-1','원소 기반 포션 제작 및 조합 기록'],['feature-2','상태 이상 기반 채집·드롭'],['feature-3','인벤토리와 포션 단축 슬롯'],['4-트러블-슈팅','4. 트러블 슈팅 경험']];
@@ -13,6 +14,31 @@ const dragon=project==='dragon-slayer';
 const card=project==='card-game';
 const toc=card?cardToc:dragon?dragonToc:potionToc;
 const info=card?{title:'Card Game',anchor:'p-card-game',video:'https://youtu.be/g-NATDEZr48',github:'https://github.com/habinsong0311-web/CardGame',notion:'https://app.notion.com/p/3d46c367da958037b338f84ad95a4129',download:'https://drive.google.com/drive/folders/1YolCB92gx3R5p1wWZm0oGRJJWkdEA9Ya?hl=ko',html:cardDocument}:dragon?{title:'Dragon Slayer',anchor:'p-dragon-slayer',video:'https://youtu.be/3C7RIjY-0ko',github:'https://github.com/habinsong0311-web/BossRaid',notion:'https://app.notion.com/p/4326c367da9580db891bd79348175527',html:dragonDocument}:{title:'Pomunculus',anchor:'p-pomunculus',video:'https://www.youtube.com/watch?v=rT9nOordQcU',github:'https://github.com/ShimJitae/Pomunculus',notion:'https://app.notion.com/p/4296c367da9580ba80e9e0fc480d6cf9',download:'https://devel-rocket.itch.io/pomunculus',html:pomunculusDocument};
+const projectMeta=projectDetails[card?'Card Game':dragon?'Dragon Slayer':'PomunCulus'];
+const facts=[
+ ['장르',card?'2D 턴제 전략 카드 게임':dragon?'3D 백뷰 협동 보스 레이드':'3D 미드코어 액션 생존'],
+ ['기간',projectMeta.period],
+ ['인원',projectMeta.people],
+ ['환경','Unity 6000.3.6f1, C#'],
+ ['내 역할',projectMeta.role],
+];
+function ProjectSummary(){
+ return <aside className="doc-project-summary" aria-label="프로젝트 요약 및 관련 링크">
+   <section className="doc-summary-card" aria-labelledby="doc-summary-title">
+     <h2 id="doc-summary-title">이 프로젝트</h2>
+     <dl className="doc-summary-facts">{facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+     <div className="doc-summary-actions">
+       <a className="doc-resource-link doc-resource-primary" href={info.video} target="_blank" rel="noreferrer">시연 영상 ↗</a>
+       <a className="doc-resource-link" href={info.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+       {info.download && <a className="doc-resource-link" href={info.download} target="_blank" rel="noreferrer">게임 다운로드 ↗</a>}
+     </div>
+   </section>
+   <section className="doc-summary-card doc-summary-links" aria-label="원문 및 이동">
+     <a href={info.notion} target="_blank" rel="noreferrer">Notion 페이지 ↗</a>
+     <a href="#doc-top">맨 위로 ↑</a>
+   </section>
+ </aside>;
+}
 document.title=info.title+' | 기술 문서';
 function Doc(){
  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{return 'dark'}});
@@ -43,7 +69,7 @@ function Doc(){
      <button className="theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button" aria-label={theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환'}>{theme==='dark'?'☀ 라이트 모드':'☾ 다크 모드'}</button>
    </div>
  </header>
- <main className="doc-wrap"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p></div>
- <div className="doc-layout"><aside className="doc-sidebar"><p>목차</p><nav aria-label="기술 문서 목차">{toc.map(([id,label])=><a key={id} href={'#'+id} className={((id.startsWith('feature')||id.startsWith('issue'))?'sub ':'')+(active===id?'active':'')} aria-current={active===id?'location':undefined}>{label}</a>)}</nav></aside><article ref={body} className="doc-article" dangerouslySetInnerHTML={{__html:info.html}}/></div><footer className="doc-footer"><a href={"./#"+info.anchor}>← 프로젝트로 돌아가기</a><a href="#1-개요">맨 위로 ↑</a></footer></main></>;
+ <main id="doc-top" className="doc-wrap doc-wrap-with-summary"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p></div>
+ <div className="doc-layout"><aside className="doc-sidebar"><p>목차</p><nav aria-label="기술 문서 목차">{toc.map(([id,label])=><a key={id} href={'#'+id} className={((id.startsWith('feature')||id.startsWith('issue'))?'sub ':'')+(active===id?'active':'')} aria-current={active===id?'location':undefined}>{label}</a>)}</nav></aside><article ref={body} className="doc-article" dangerouslySetInnerHTML={{__html:info.html}}/><ProjectSummary/></div><footer className="doc-footer"><a href={"./#"+info.anchor}>← 프로젝트로 돌아가기</a><a href="#1-개요">맨 위로 ↑</a></footer></main></>;
 }
 createRoot(document.getElementById('root')).render(<Doc/>);
