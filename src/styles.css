@@ -599,3 +599,25 @@ html,body{background:var(--surface);color:var(--text)}
   .hero-contact-details>div{padding:7px 0}
   .hero-contact-details dd{font-size:11px}
 }
+
+
+/* Full-width background bands distinguish the portfolio sections. */
+:root{
+  --section-tone-a:#ffffff;
+  --section-tone-b:#f3f5f8;
+}
+:root[data-theme="dark"]{
+  --section-tone-a:#0f1318;
+  --section-tone-b:#191e26;
+}
+main>#about,main>#projects,main>#contact{background:var(--section-tone-a)}
+main>#skills,main>#experience{background:var(--section-tone-b)}
+main>#skills,main>#projects,main>#contact{
+  max-width:none;
+  padding-inline:max(34px,calc((100% - 1148px) / 2));
+}
+@media(max-width:800px){
+  main>#skills,main>#projects,main>#contact{
+    padding-inline:22px;
+  }
+}
