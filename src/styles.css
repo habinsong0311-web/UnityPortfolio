@@ -621,3 +621,26 @@ main>#skills,main>#projects,main>#contact{
     padding-inline:22px;
   }
 }
+
+/* Continue the alternating full-width section bands between individual games. */
+main>#projects{
+  --project-gutter:max(34px,calc((100% - 1148px) / 2));
+  padding-inline:0;
+}
+#projects .project-showcase-section-title{
+  max-width:none;
+  padding-inline:var(--project-gutter);
+}
+#projects .project-showcase-list{gap:0}
+#projects .potion-editorial{
+  padding:56px var(--project-gutter);
+  border-bottom:0;
+  background:var(--section-tone-a);
+}
+#projects .potion-editorial:nth-child(even){background:var(--section-tone-b)}
+#projects .potion-editorial:first-child{padding-top:10px}
+#projects .potion-editorial:last-child{padding-bottom:10px}
+@media(max-width:800px){
+  main>#projects{--project-gutter:22px}
+  #projects .potion-editorial{padding-block:42px}
+}

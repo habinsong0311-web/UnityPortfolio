@@ -164,24 +164,44 @@ function App() {
     };
   }, []);
   useEffect(() => {
-    const sections = ['about', 'experience', 'skills', 'projects', 'contact'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length) setActiveSection('#' + visible[0].target.id);
-      },
-      { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.2, 0.4, 0.6] }
-    );
-    sections.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    const syncHash = () => setActiveSection(window.location.hash || '#home');
-    window.addEventListener('hashchange', syncHash);
+    const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    const header = document.querySelector('.site-header');
+    const about = document.getElementById('about');
+    if (!about || !sections.length) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // Use the section crossing the reading line, not its visible percentage.
+      const margin = parseFloat(getComputedStyle(about).scrollMarginTop) || 0;
+      const readingLine = Math.max(header?.offsetHeight || 0, margin) + 8;
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= readingLine) current = section;
+        else break;
+      }
+      const last = sections[sections.length - 1];
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 &&
+          last.getBoundingClientRect().top < window.innerHeight) current = last;
+      setActiveSection('#' + current.id);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    const observer = new ResizeObserver(schedule);
+    sections.forEach(section => observer.observe(section));
+    if (header) observer.observe(header);
     return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
       observer.disconnect();
-      window.removeEventListener('hashchange', syncHash);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
   const [theme, setTheme] = useState(() => {
