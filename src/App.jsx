@@ -135,6 +135,34 @@ function ProjectCard({ project, onOpen }) {
 function App() {
   const [selected, setSelected] = useState(null);
   const [activeSection, setActiveSection] = useState(() => window.location.hash || '#home');
+  const [headerVisible, setHeaderVisible] = useState(false);
+  useEffect(() => {
+    const about = document.getElementById('about');
+    const hero = document.getElementById('home');
+    if (!about || !hero) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const offset = parseFloat(getComputedStyle(about).scrollMarginTop) || 0;
+      setHeaderVisible(about.getBoundingClientRect().top <= offset + 2);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(hero);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
+      observer.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
   useEffect(() => {
     const sections = ['about', 'experience', 'skills', 'projects', 'contact'];
     const observer = new IntersectionObserver(
@@ -231,7 +259,7 @@ function App() {
           </div>
         </section>
 
-        <header className="site-header">
+        <header className={`site-header${headerVisible ? ' site-header-visible' : ''}`} aria-hidden={!headerVisible}>
           <a href="#home" className="brand">송하빈</a>
           <nav aria-label="주 메뉴">{nav.map(([label, href]) => <a href={href} key={href} className={activeSection === href ? "active" : undefined} aria-current={activeSection === href ? "location" : undefined}>{label}</a>)}</nav>
           <div className="header-actions">
