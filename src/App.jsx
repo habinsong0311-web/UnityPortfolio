@@ -233,16 +233,22 @@ function App() {
           </button>
           </div>
           <div className="wrap hero-intro-inner">
-            <div className="hero-intro-content">
-              <p className="hero-portfolio-label">PORTFOLIO</p>
-              <div className="hero-name-line">
-                <h1>송하빈</h1>
-                <span>SONG HABIN</span>
+            <div className="hero-profile-row">
+              <div className="hero-intro-content">
+                <p className="hero-portfolio-label">PORTFOLIO</p>
+                <div className="hero-name-line">
+                  <h1>송하빈</h1>
+                  <span>SONG HABIN</span>
+                </div>
+                <p className="hero-intro-role">문제의 원인을 분석하고 개선하는<br className="mobile-break" /> Unity 클라이언트 개발자</p>
               </div>
-              <p className="hero-intro-role">문제의 원인을 분석하고 개선하는<br className="mobile-break" /> Unity 클라이언트 개발자</p>
-              <div className="hero-intro-links" aria-label="프로필 링크">
-                <a href="https://github.com/habinsong0311-web" target="_blank" rel="noreferrer" className="hero-github-link">GitHub ↗</a>
-                <a href="mailto:habinsong0311@gmail.com" className="hero-email-link">이메일</a>
+              <div className="hero-profile-details">
+                <img className="hero-profile-photo" src="./images/profile-habin.webp" alt="송하빈 프로필 사진" width="1286" height="1714" />
+                <dl className="hero-contact-details" aria-label="연락처">
+                  <div><dt>이메일</dt><dd><a href="mailto:habinsong0311@gmail.com">habinsong0311@gmail.com</a></dd></div>
+                  <div><dt>GitHub</dt><dd><a href="https://github.com/habinsong0311-web" target="_blank" rel="noreferrer">github.com/habinsong0311-web ↗</a></dd></div>
+                  <div><dt>전화번호</dt><dd><a href="tel:01020557301">010-2055-7301</a></dd></div>
+                </dl>
               </div>
             </div>
             <div className="hero-project-grid" aria-label="대표 프로젝트 바로가기">
