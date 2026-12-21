@@ -12,21 +12,38 @@ const project=new URLSearchParams(location.search).get('p');
 const dragon=project==='dragon-slayer';
 const card=project==='card-game';
 const toc=card?cardToc:dragon?dragonToc:potionToc;
-const info=card?{title:'Card Game',anchor:'p-card-game',video:'https://youtu.be/g-NATDEZr48',github:'https://github.com/habinsong0311-web/CardGame',notion:'https://app.notion.com/p/3d46c367da958037b338f84ad95a4129',download:'https://drive.google.com/drive/folders/1YolCB92gx3R5p1wWZm0oGRJJWkdEA9Ya?hl=ko',html:cardDocument}:dragon?{title:'Dragon Slayer',anchor:'p-dragon-slayer',video:'https://youtu.be/3C7RIjY-0ko',github:'https://github.com/habinsong0311-web/BossRaid',notion:'https://app.notion.com/p/4326c367da9580db891bd79348175527',html:dragonDocument}:{title:'Pomunculus',anchor:'p-pomunculus',video:'https://www.youtube.com/watch?v=rT9nOordQcU',github:'https://github.com/ShimJitae/Pomunculus',notion:'https://app.notion.com/p/4296c367da9580ba80e9e0fc480d6cf9',html:pomunculusDocument};
+const info=card?{title:'Card Game',anchor:'p-card-game',video:'https://youtu.be/g-NATDEZr48',github:'https://github.com/habinsong0311-web/CardGame',notion:'https://app.notion.com/p/3d46c367da958037b338f84ad95a4129',download:'https://drive.google.com/drive/folders/1YolCB92gx3R5p1wWZm0oGRJJWkdEA9Ya?hl=ko',html:cardDocument}:dragon?{title:'Dragon Slayer',anchor:'p-dragon-slayer',video:'https://youtu.be/3C7RIjY-0ko',github:'https://github.com/habinsong0311-web/BossRaid',notion:'https://app.notion.com/p/4326c367da9580db891bd79348175527',html:dragonDocument}:{title:'Pomunculus',anchor:'p-pomunculus',video:'https://www.youtube.com/watch?v=rT9nOordQcU',github:'https://github.com/ShimJitae/Pomunculus',notion:'https://app.notion.com/p/4296c367da9580ba80e9e0fc480d6cf9',download:'https://devel-rocket.itch.io/pomunculus',html:pomunculusDocument};
 document.title=info.title+' | 기술 문서';
 function Doc(){
  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('portfolio-theme')==='light'?'light':'dark'}catch{return 'dark'}});
  const [active,setActive]=useState('1-개요');
  const body=useRef(null);
+ const header=useRef(null);
  useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;try{localStorage.setItem('portfolio-theme',theme)}catch{}},[theme]);
  useEffect(()=>{
-   const sync=()=>{const current=toc.filter(([id])=>{const el=document.getElementById(id);return el&&el.getBoundingClientRect().top<=150});setActive(current.at(-1)?.[0]||toc[0][0]);};
+   const sync=()=>{const readingLine=(header.current?.offsetHeight||70)+55;const current=toc.filter(([id])=>{const el=document.getElementById(id);return el&&el.getBoundingClientRect().top<=readingLine});setActive(current.at(-1)?.[0]||toc[0][0]);};
+   const measure=()=>{document.documentElement.style.setProperty('--doc-header-height',`${header.current?.offsetHeight||70}px`);sync();};
    const jump=()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()}catch{}};
-   jump();sync();window.addEventListener('scroll',sync,{passive:true});window.addEventListener('hashchange',jump);
-   return()=>{window.removeEventListener('scroll',sync);window.removeEventListener('hashchange',jump)};
+   measure();jump();sync();window.addEventListener('scroll',sync,{passive:true});window.addEventListener('hashchange',jump);
+   const resize=new ResizeObserver(measure);if(header.current)resize.observe(header.current);
+   return()=>{window.removeEventListener('scroll',sync);window.removeEventListener('hashchange',jump);resize.disconnect();document.documentElement.style.removeProperty('--doc-header-height')};
  },[]);
- return <><header className="site-header doc-header site-header-visible"><a className="brand" href={"./#"+info.anchor}>송하빈</a><div className="doc-header-actions"><a href={"./#"+info.anchor}>← 포트폴리오</a><button className="theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button">{theme==='dark'?'☀ 라이트 모드':'☾ 다크 모드'}</button></div></header>
- <main className="doc-wrap"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p><div className="potion-editorial-actions"><a href={info.video} target="_blank" rel="noreferrer">시연 영상 ↗</a>{info.download && <a href={info.download} target="_blank" rel="noreferrer">게임 다운로드 ↗</a>}<a href={info.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={info.notion} target="_blank" rel="noreferrer">Notion 원문 ↗</a></div></div>
+ return <>
+ <header ref={header} className="site-header doc-header site-header-visible">
+   <div className="doc-breadcrumb">
+     <a href={"./#"+info.anchor}>← 포트폴리오</a>
+     <span className="doc-breadcrumb-separator" aria-hidden="true">›</span>
+     <strong>{info.title} - 프로젝트 상세 문서</strong>
+   </div>
+   <div className="doc-header-actions potion-editorial-actions" aria-label="프로젝트 링크">
+     <a className="potion-action-primary" href={info.video} target="_blank" rel="noreferrer">시연 영상 <span aria-hidden="true">›</span></a>
+     <a className="potion-action-primary" href={info.notion} target="_blank" rel="noreferrer">Notion 원문 <span aria-hidden="true">›</span></a>
+     {info.download && <a href={info.download} target="_blank" rel="noreferrer">게임 다운로드 <span aria-hidden="true">›</span></a>}
+     <a href={info.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">›</span></a>
+     <button className="theme-toggle doc-theme-toggle" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} type="button" aria-label={theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환'} title={theme==='dark'?'라이트 모드로 전환':'다크 모드로 전환'}><span aria-hidden="true">{theme==='dark'?'☀':'☾'}</span><span className="theme-label">{theme==='dark'?'Light':'Dark'}</span></button>
+   </div>
+ </header>
+ <main className="doc-wrap"><div className="doc-title"><p className="eyebrow">TECHNICAL DOCUMENTATION</p><h1>{info.title}</h1><p>기술 문서 · Unity 클라이언트 개발</p></div>
  <div className="doc-layout"><aside className="doc-sidebar"><p>목차</p><nav aria-label="기술 문서 목차">{toc.map(([id,label])=><a key={id} href={'#'+id} className={((id.startsWith('feature')||id.startsWith('issue'))?'sub ':'')+(active===id?'active':'')} aria-current={active===id?'location':undefined}>{label}</a>)}</nav></aside><article ref={body} className="doc-article" dangerouslySetInnerHTML={{__html:info.html}}/></div><footer className="doc-footer"><a href={"./#"+info.anchor}>← 프로젝트로 돌아가기</a><a href="#1-개요">맨 위로 ↑</a></footer></main></>;
 }
 createRoot(document.getElementById('root')).render(<Doc/>);
