@@ -665,17 +665,6 @@ main>#projects{
 }
 .skill-project-link:hover,.skill-project-link:focus-visible{color:var(--text-strong)}
 .skill-project-link:hover>span:first-child,.skill-project-link:focus-visible>span:first-child{text-decoration:underline;text-underline-offset:3px}
-.skill-project-name{
-  display:block;
-  width:max-content;
-  max-width:100%;
-  color:#2864bc;
-  font-size:11px;
-  font-weight:700;
-  line-height:1.45;
-  margin-top:3px;
-}
-:root[data-theme="dark"] .skill-project-name{color:#86aaff}
 .skill-project-link:focus-visible{outline:2px solid #4b89f4}
 
 /* Tighten only the space after each technology group; preserve evidence-row spacing. */

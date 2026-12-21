@@ -59,9 +59,8 @@ function SkillProjectLink({ project, children }) {
   };
   return (
     <p className="skill-project-row">
-      <a className="skill-project-link" href={targets[project]}>
+      <a className="skill-project-link" href={targets[project]} title={`${project} 프로젝트로 이동`} aria-label={`${children} — ${project} 프로젝트로 이동`}>
         <span>{children}</span>
-        <span className="skill-project-name">{project} <span aria-hidden="true">↗</span></span>
       </a>
     </p>
   );
