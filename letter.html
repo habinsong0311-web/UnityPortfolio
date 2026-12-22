@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="ko">
-<head>
+<html lang="ko" data-theme="dark">
+<head><meta name="theme-color" content="#11151b" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="description" content="송하빈 Unity 클라이언트 개발자 자기소개서" />
   <title>자기소개서 | 송하빈</title>
+<style>html[data-theme="dark"]{background-color:#11151b;color-scheme:dark}html[data-theme="light"]{background-color:#ffffff;color-scheme:light}</style>
+<script>
+  (() => {
+    let theme = 'dark';
+    try { if (localStorage.getItem('portfolio-theme') === 'light') theme = 'light'; } catch {}
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#11151b' : '#ffffff');
+  })();
+</script>
 </head>
 <body><div id="root"></div><script type="module" src="/src/letter.jsx"></script></body>
 </html>

@@ -45,7 +45,7 @@ function Doc(){
  const [active,setActive]=useState('1-개요');
  const body=useRef(null);
  const header=useRef(null);
- useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;try{localStorage.setItem('portfolio-theme',theme)}catch{}},[theme]);
+ useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#11151b':'#ffffff');try{localStorage.setItem('portfolio-theme',theme)}catch{}},[theme]);
  useEffect(()=>{
    const sync=()=>{const readingLine=(header.current?.offsetHeight||70)+55;const current=toc.filter(([id])=>{const el=document.getElementById(id);return el&&el.getBoundingClientRect().top<=readingLine});setActive(current.at(-1)?.[0]||toc[0][0]);};
    const measure=()=>{document.documentElement.style.setProperty('--doc-header-height',`${header.current?.offsetHeight||70}px`);sync();};
