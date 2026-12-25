@@ -5,6 +5,40 @@ import './styles.css';
 import './doc.css';
 import './letter.css';
 
+// Evidence links are tied to specific existing paragraphs, without changing the letter text.
+const evidenceByParagraph = {
+  '자기소개': {
+    2: [
+      { label: 'Card Game — AI 공격 후보 캐싱', href: './doc.html?p=card-game#feature-4' },
+    ],
+  },
+  '지원동기': {
+    1: [
+      { label: 'Card Game — 적 AI 및 전투 시스템', href: './doc.html?p=card-game#feature-3' },
+      { label: 'Dragon Slayer — 보스 AI·스킬 선택', href: './doc.html?p=dragon-slayer#feature-1' },
+      { label: 'Dragon Slayer — 공격 예고·피격 판정', href: './doc.html?p=dragon-slayer#feature-2' },
+    ],
+  },
+  '강점과-약점': {
+    2: [
+      { label: 'Dragon Slayer — 제단 기믹 및 네트워크 동기화', href: './doc.html?p=dragon-slayer#feature-3' },
+    ],
+  },
+};
+
+function LetterEvidence({ links }) {
+  if (!links?.length) return null;
+  return (
+    <div aria-label="관련 구현 근거" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0 18px', margin: '0 0 24px' }}>
+      {links.map(link => (
+        <a className="skill-project-link" key={link.href} href={link.href} style={{ fontSize: '13px', fontWeight: 700, maxWidth: '100%', wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>
+          <span>{link.label} ↗</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function Letter() {
   const [theme, setTheme] = useState(() => {
     try {
@@ -62,7 +96,17 @@ function Letter() {
               <article id={section.id} className="letter-article" key={section.id}>
                 <span className="letter-number">0{i+1} / 자기소개서</span>
                 <h2>{section.title}</h2>
-                <div className="letter-paragraphs">{section.paragraphs.map((p, j) => <p key={j}>{p}</p>)}</div>
+                <div className="letter-paragraphs">
+                  {section.paragraphs.map((p, j) => {
+                    const links = evidenceByParagraph[section.id]?.[j];
+                    return (
+                      <React.Fragment key={j}>
+                        <p style={links?.length ? { marginBottom: '4px' } : undefined}>{p}</p>
+                        <LetterEvidence links={links} />
+                      </React.Fragment>
+                    );
+                  })}
+                </div>
               </article>
             ))}
           </div>
