@@ -51,7 +51,7 @@ const nav = [
   ['경력', '#experience'],
 ];
 
-function SkillProjectLink({ project, children }) {
+function SkillProjectLink({ project, children, href }) {
   const targets = {
     'Pomunculus': '#p-pomunculus',
     'Dragon Slayer': '#p-dragon-slayer',
@@ -59,7 +59,7 @@ function SkillProjectLink({ project, children }) {
   };
   return (
     <p className="skill-project-row">
-      <a className="skill-project-link" href={targets[project]} title={`${project} 프로젝트로 이동`} aria-label={`${children} — ${project} 프로젝트로 이동`}>
+      <a className="skill-project-link" href={href || targets[project]} title={`${project} ${href ? "AI 활용 및 한계" : "프로젝트"}로 이동`} aria-label={`${children} — ${project} ${href ? "AI 활용 및 한계" : "프로젝트"}로 이동`}>
         <span>{children}</span>
       </a>
     </p>
@@ -394,8 +394,8 @@ function App() {
             </article>
           </div>
 
-          <h3 className="skills-subheading">협업 도구</h3>
-          <div className="skills-simple-grid skills-tools-grid">
+          <h3 className="skills-subheading">협업 · 개발 도구</h3>
+          <div className="skills-simple-grid">
             <article className="skills-simple-item">
               <span className="skills-simple-icon" aria-hidden="true">⑂</span>
               <h3>Git · GitHub</h3>
@@ -405,6 +405,13 @@ function App() {
               <span className="skills-simple-icon" aria-hidden="true">▣</span>
               <h3>Notion</h3>
               <p>기획 및 기술 문서 정리</p>
+            </article>
+            <article className="skills-simple-item">
+              <span className="skills-simple-icon" aria-hidden="true">✧</span>
+              <h3>ChatGPT</h3>
+              <SkillProjectLink project="Pomunculus" href="./doc.html?p=pomunculus#ai-usage">포션 제작 및 조합 기록 구조 검토</SkillProjectLink>
+              <SkillProjectLink project="Card Game" href="./doc.html?p=card-game#ai-usage">손패 데이터 관리 및 카드 미리보기 학습</SkillProjectLink>
+              <p>AI 제안의 한계 검토 및 프로젝트 요구사항 반영</p>
             </article>
           </div>
         </section>
